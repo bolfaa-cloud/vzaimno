@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Приглашение во «Взаимно»</title><meta name="robots" content="noindex">
+<style>
+  :root { --bg: #FBF5F1; --ink: #2A1E33; --mut: #7A6E86; --acc: #7B4FF0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 Nunito, "Segoe UI", Roboto, system-ui, sans-serif; }
+  main { max-width: 440px; margin: 0 auto; padding: 28px 18px 40px; text-align: center; }
+  .brand { font-weight: 900; font-size: 30px; background: linear-gradient(90deg, #FF5C8A, #FF8A5C); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 { font-size: 24px; margin: 14px 0 6px; } p { margin: 6px 0; color: var(--mut); font-weight: 700; }
+  .card { background: #fff; border-radius: 24px; padding: 20px; margin: 18px 0; box-shadow: 0 4px 18px rgba(60, 30, 80, .07); }
+  .code { font-size: 38px; font-weight: 900; letter-spacing: .12em; color: var(--ink); margin: 6px 0; }
+  .btn { display: block; width: 100%; border: 0; border-radius: 18px; padding: 16px; font: inherit; font-weight: 900; font-size: 17px; background: var(--acc); color: #fff; text-decoration: none; margin-top: 12px; }
+  .btn.ghost { background: #F0E8FF; color: var(--acc); }
+  ol { text-align: left; color: var(--ink); font-weight: 700; padding-left: 20px; } li { margin: 6px 0; }
+</style></head><body><main id="m"></main>
+<script>
+// Ссылка: j.html#<base64url {c: код, s: сервер, a: 'main'|'island', n: кто зовёт}>
+const b64d = s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
+const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let D = null; try { D = JSON.parse(b64d(location.hash.slice(1))); } catch (e) { }
+const m = document.getElementById('m');
+if (!D || !/^\d{6}$/.test(D.c || '')) m.innerHTML = '<div class="brand">Взаимно</div><h1>Ссылка неполная</h1><p>Попросите прислать приглашение ещё раз.</p>';
+else {
+  const kid = D.a === 'island', app = kid ? 'Взаимно Остров' : 'Взаимно', pkg = kid ? 'ru.vzaimno.ostrov' : 'ru.vzaimno.app';
+  const q = 'c=' + D.c + (D.s ? '&s=' + encodeURIComponent(D.s) : '');
+  const intent = `intent://join?${q}#Intent;scheme=vzaimno;package=${pkg};end`;
+  const code = D.c.slice(0, 3) + ' ' + D.c.slice(3);
+  m.innerHTML = `<div class="brand">${app}</div>
+    <h1>${kid ? 'Тебя зовут на остров 🏝' : 'Вас зовут во «Взаимно» 💞'}</h1>${D.n ? `<p>Приглашение от: ${esc(D.n)}</p>` : ''}
+    <div class="card"><a class="btn" href="${intent}">Открыть в приложении</a><p style="margin-top:12px">Код вставится сам</p></div>
+    <div class="card"><p>Если приложения ещё нет</p><ol><li>Установите «${app}» из RuStore.</li><li>Вернитесь к этому сообщению и нажмите «Открыть в приложении».</li></ol>
+      <p>Или введите код вручную в разделе «У меня есть код приглашения»:</p><div class="code">${code}</div>${D.s ? `<p>Адрес сервера: ${esc(D.s)}</p>` : ''}<p>Код действует 7 дней.</p></div>`;
+}
+</script></body></html>
