@@ -27,6 +27,7 @@
   .send:disabled { opacity: .45; } .hint { text-align: center; margin: 8px 0 0; }
   .foot { text-align: center; margin-top: 26px; font-size: 13px; color: var(--muted); font-weight: 700; } .foot a { color: var(--ink); }
   .err { text-align: center; padding: 60px 20px; }
+  .sent { background: #DDF5E8; color: #1F6B45; border-radius: 16px; padding: 12px 14px; font-weight: 800; text-align: center; margin: 0 0 10px; }
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; border-radius: 99px; padding: 10px 18px; font-weight: 800; font-size: 14px; opacity: 0; transition: opacity .25s; pointer-events: none; } .toast.show { opacity: 1; }
 </style></head><body>
 <main id="app"></main><div class="toast" id="toast"></div>
@@ -45,7 +46,9 @@ function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add(
 
 let E = null; try { E = JSON.parse(b64d(location.hash.slice(1))); } catch (e) { }
 const KEY = 'vz_guest_' + (E && E.id);
-const A = Object.assign({ n: '', r: null, v: [], w: {}, b: [] }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+const A = Object.assign({ n: '', r: null, v: [], w: {}, b: [], sent: false }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+const LIVE = E && E.api && E.tok, API = LIVE ? E.api.replace(/\/+$/, '') + '/api/guest/' + E.tok : null;
+async function refresh() { if (!LIVE) return; try { const r = await fetch(API); if (r.ok) { const d = await r.json(); E = Object.assign(d, { api: E.api, tok: E.tok }); render(); } } catch (e) { } }
 const keep = () => localStorage.setItem(KEY, JSON.stringify(A));
 
 function daysTo(d) { const t = new Date(); t.setHours(12, 0, 0, 0); return Math.round((new Date(d + 'T12:00:00') - t) / 864e5); }
@@ -68,8 +71,9 @@ function render() {
         ${w.f && !mine ? '<span class="taken">уже дарят</span>' : mine === 'full' ? '<button class="sbtn on" data-wx="' + w.i + '">Вы дарите ✓</button>'
           : mine ? `<button class="sbtn on" data-wx="${w.i}">Вы: ${mine} ₽ ✓</button>` : `<button class="sbtn" data-wf="${w.i}">Я подарю</button>${w.pr ? `<button class="sbtn" data-wp="${w.i}">Скинуться</button>` : ''}`}</div>`; }).join('')}</section>` : ''}
     ${(E.b || []).length ? `<section class="card"><h3>Что принести</h3>${E.b.map(b => `<div class="row"><div class="g"><b>${esc(b.t)}</b></div>${b.by && !A.b.includes(b.i) ? '<span class="taken">уже несут</span>' : `<button class="sbtn ${A.b.includes(b.i) ? 'on' : ''}" data-b="${b.i}">${A.b.includes(b.i) ? 'Несу ✓' : 'Принесу'}</button>`}</div>`).join('')}</section>` : ''}
-    <button class="send" id="send" ${A.n && A.r ? '' : 'disabled'}>Отправить ответ${E.h ? ': ' + esc(E.h) : ''}</button>
-    <p class="muted small hint">${A.n && A.r ? 'Откроется выбор мессенджера. Сообщение уже готово.' : 'Напишите имя и выберите, придёте ли вы.'}</p>
+    ${A.sent && LIVE ? '<p class="sent">✓ Ответ отправлен. Хозяева уже видят его. Изменить можно в любой момент.</p>' : ''}
+    <button class="send" id="send" ${A.n && A.r ? '' : 'disabled'}>${A.sent && LIVE ? 'Обновить ответ' : 'Отправить ответ'}${E.h && !LIVE ? ': ' + esc(E.h) : ''}</button>
+    <p class="muted small hint">${!(A.n && A.r) ? 'Напишите имя и выберите, придёте ли вы.' : LIVE ? (E.going ? `Уже идут: ${E.going}` : 'Ответ сразу придёт хозяевам') : 'Откроется выбор мессенджера. Сообщение уже готово.'}</p>
     <p class="foot">Праздник собран во <b>«Взаимно»</b> — приложении маленьких тёплых дел для своих людей.</p>`;
 }
 
@@ -95,6 +99,10 @@ document.addEventListener('click', e => {
   else if (ds.wx) { delete A.w[ds.wx]; }
   else if (ds.b) { A.b = A.b.includes(ds.b) ? A.b.filter(x => x !== ds.b) : A.b.concat(ds.b); }
   else if (t.id === 'send') {
+    if (LIVE) { t.disabled = true; fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n: A.n, r: A.r, v: A.v, w: A.w, b: A.b }) })
+      .then(r => r.ok ? r.json() : Promise.reject()).then(d => { A.sent = true; keep(); E = Object.assign(d.event, { api: E.api, tok: E.tok }); render(); toast('Ответ отправлен 💛'); })
+      .catch(() => { t.disabled = false; const m = message(); if (navigator.share) navigator.share({ text: m }).catch(() => { }); else toast('Нет связи. Попробуйте ещё раз'); });
+      return; }
     const m = message();
     if (navigator.share) navigator.share({ text: m }).catch(() => { });
     else if (navigator.clipboard) navigator.clipboard.writeText(m).then(() => toast('Ответ скопирован. Отправьте его хозяину'), () => toast('Не получилось скопировать'));
@@ -102,5 +110,5 @@ document.addEventListener('click', e => {
   } else return;
   keep(); render();
 });
-render();
+render(); refresh();
 </script></body></html>
