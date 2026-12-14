@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Вас пригласили · Взаимно</title><meta name="robots" content="noindex">
+<style>
+  :root { --bg: #FBF5F0; --card: #fff; --ink: #2A1E33; --muted: #85778F; --line: #F1E8EC; --soft: #F7EEF2; --accent: #E8547A; --t0: #FFCBAA; --t3: #FFC4D7; --t2: #BDEBD6; --t1: #D6C8FF; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.4 Nunito, "Segoe UI", Roboto, system-ui, sans-serif; }
+  main { max-width: 460px; margin: 0 auto; padding: 18px 14px 40px; }
+  .brand { font-weight: 900; font-size: 15px; background: linear-gradient(90deg, #FF5C8A, #FF8A5C); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero { border-radius: 30px; padding: 22px 20px; margin: 12px 0 14px; background: linear-gradient(135deg, var(--t0), var(--t3)); }
+  .hero .k { display: inline-block; background: rgba(255,255,255,.65); border-radius: 99px; padding: 5px 12px; font-size: 12.5px; font-weight: 800; }
+  .hero h1 { font-size: 30px; line-height: 1.1; margin: 12px 0 8px; } .hero p { margin: 4px 0; font-weight: 700; color: rgba(42,30,51,.75); }
+  .card { background: var(--card); border-radius: 24px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 4px 16px rgba(90,40,70,.06); }
+  h3 { margin: 0 0 8px; font-size: 17px; } .muted { color: var(--muted); } .small { font-size: 13px; }
+  input { width: 100%; font: inherit; padding: 12px 14px; border: 0; border-radius: 16px; background: var(--soft); color: var(--ink); margin: 6px 0; }
+  input:focus { outline: 2px solid var(--ink); }
+  .rsvp { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .rsvp button, .chip { border: 0; border-radius: 18px; padding: 12px 6px; background: var(--soft); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }
+  .rsvp button.on { background: var(--ink); color: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; } .chip { border-radius: 99px; padding: 8px 14px; } .chip.on { background: var(--ink); color: #fff; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); } .row:first-of-type { border-top: 0; }
+  .row .g { flex: 1; min-width: 0; } .row b { display: block; } .row span { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .sbtn { border: 0; border-radius: 99px; padding: 8px 14px; background: var(--soft); color: var(--ink); font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; }
+  .sbtn.on { background: var(--t2); } .taken { font-size: 12.5px; color: var(--muted); font-weight: 800; }
+  .bar { height: 6px; border-radius: 99px; background: var(--soft); overflow: hidden; margin-top: 6px; } .bar i { display: block; height: 100%; background: var(--accent); }
+  .send { display: block; width: 100%; border: 0; border-radius: 99px; padding: 16px; background: var(--ink); color: #fff; font: inherit; font-weight: 900; font-size: 16px; margin-top: 6px; cursor: pointer; }
+  .send:disabled { opacity: .45; } .hint { text-align: center; margin: 8px 0 0; }
+  .foot { text-align: center; margin-top: 26px; font-size: 13px; color: var(--muted); font-weight: 700; } .foot a { color: var(--ink); }
+  .err { text-align: center; padding: 60px 20px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; border-radius: 99px; padding: 10px 18px; font-weight: 800; font-size: 14px; opacity: 0; transition: opacity .25s; pointer-events: none; } .toast.show { opacity: 1; }
+</style></head><body>
+<main id="app"></main><div class="toast" id="toast"></div>
+<script>
+// Гостевая страница праздника «Взаимно». Данные праздника лежат в ссылке после «#» и не уходят на сервер.
+// Ответ гостя возвращается хозяину сообщением с кодом VZ1.…, который приложение умеет разобрать.
+// С сервером ответы будут сохраняться сами; вид страницы при этом не изменится.
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const b64d = s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
+const b64e = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const fmt = d => { const [y, m, dd] = d.split('-').map(Number); return dd + ' ' + MONTHS[m - 1]; };
+const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c; };
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2400); }
+
+let E = null; try { E = JSON.parse(b64d(location.hash.slice(1))); } catch (e) { }
+const KEY = 'vz_guest_' + (E && E.id);
+const A = Object.assign({ n: '', r: null, v: [], w: {}, b: [] }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+const keep = () => localStorage.setItem(KEY, JSON.stringify(A));
+
+function daysTo(d) { const t = new Date(); t.setHours(12, 0, 0, 0); return Math.round((new Date(d + 'T12:00:00') - t) / 864e5); }
+function when(d) { const n = daysTo(d); return n === 0 ? 'сегодня' : n === 1 ? 'завтра' : n > 1 ? `через ${n} ${plural(n, 'день', 'дня', 'дней')}` : ''; }
+
+function render() {
+  if (!E) { $('app').innerHTML = '<div class="err"><div class="brand">Взаимно</div><h2>Ссылка неполная</h2><p class="muted">Попросите хозяина праздника прислать её ещё раз.</p></div>'; return; }
+  document.title = `${E.t} · Взаимно`;
+  const RS = [['yes', '✅ Приду'], ['maybe', '🤔 Может быть'], ['no', '😔 Не смогу']];
+  $('app').innerHTML = `<div class="brand">Взаимно</div>
+    <section class="hero"><span class="k">${esc(E.k)} · вас пригласили</span><h1>${esc(E.t)}</h1>
+      <p>📅 ${E.d ? fmt(E.d) + (when(E.d) ? ' · ' + when(E.d) : '') : 'дату выбираем вместе'}</p>${E.p ? `<p>📍 ${esc(E.p)}</p>` : ''}${E.h ? `<p>💌 ${/ и /.test(E.h) ? 'Зовут' : 'Зовёт'}: ${esc(E.h)}</p>` : ''}</section>
+    <section class="card"><h3>Как вас зовут?</h3><input id="gname" placeholder="Имя, чтобы хозяин понял, кто ответил" value="${esc(A.n)}">
+      <div class="rsvp">${RS.map(([k, t]) => `<button data-r="${k}" class="${A.r === k ? 'on' : ''}">${t}</button>`).join('')}</div></section>
+    ${(E.pl || []).length ? `<section class="card"><h3>Что будет</h3>${E.pl.map(t => `<p class="small">• ${esc(t)}</p>`).join('')}</section>` : ''}
+    ${(E.ds || []).length ? `<section class="card"><h3>Когда вам удобно?</h3><div class="chips">${E.ds.map(d => `<button class="chip ${A.v.includes(d) ? 'on' : ''}" data-v="${d}">${fmt(d)}</button>`).join('')}</div></section>` : ''}
+    ${(E.w || []).length ? `<section class="card"><h3>Что подарить</h3><p class="muted small">Отметьте подарок, чтобы его не купил кто-то ещё${E.hid ? '. Виновник торжества не узнает, кто что выбрал' : ''}.</p>
+      ${E.w.map(w => { const mine = A.w[w.i]; const sum = (w.s || 0) + (mine && mine !== 'full' ? +mine : 0);
+        return `<div class="row"><div class="g"><b>${esc(w.t)}${w.pr ? ` · ${w.pr} ₽` : ''}</b>${w.pr && !w.f ? `<div class="bar"><i style="width:${Math.min(100, Math.round(sum / w.pr * 100))}%"></i></div><span>собрано ${sum} из ${w.pr} ₽</span>` : ''}</div>
+        ${w.f && !mine ? '<span class="taken">уже дарят</span>' : mine === 'full' ? '<button class="sbtn on" data-wx="' + w.i + '">Вы дарите ✓</button>'
+          : mine ? `<button class="sbtn on" data-wx="${w.i}">Вы: ${mine} ₽ ✓</button>` : `<button class="sbtn" data-wf="${w.i}">Я подарю</button>${w.pr ? `<button class="sbtn" data-wp="${w.i}">Скинуться</button>` : ''}`}</div>`; }).join('')}</section>` : ''}
+    ${(E.b || []).length ? `<section class="card"><h3>Что принести</h3>${E.b.map(b => `<div class="row"><div class="g"><b>${esc(b.t)}</b></div>${b.by && !A.b.includes(b.i) ? '<span class="taken">уже несут</span>' : `<button class="sbtn ${A.b.includes(b.i) ? 'on' : ''}" data-b="${b.i}">${A.b.includes(b.i) ? 'Несу ✓' : 'Принесу'}</button>`}</div>`).join('')}</section>` : ''}
+    <button class="send" id="send" ${A.n && A.r ? '' : 'disabled'}>Отправить ответ${E.h ? ': ' + esc(E.h) : ''}</button>
+    <p class="muted small hint">${A.n && A.r ? 'Откроется выбор мессенджера. Сообщение уже готово.' : 'Напишите имя и выберите, придёте ли вы.'}</p>
+    <p class="foot">Праздник собран во <b>«Взаимно»</b> — приложении маленьких тёплых дел для своих людей.</p>`;
+}
+
+function message() {
+  const RT = { yes: 'приду ✅', maybe: 'пока не знаю 🤔', no: 'не смогу 😔' };
+  const gifts = (E.w || []).filter(w => A.w[w.i]).map(w => A.w[w.i] === 'full' ? `подарю «${w.t}»` : `скинусь на «${w.t}»: ${A.w[w.i]} ₽`);
+  const brings = (E.b || []).filter(b => A.b.includes(b.i)).map(b => b.t);
+  const lines = [`${A.n} про «${E.t}»: ${RT[A.r]}`];
+  if (A.v.length) lines.push('Удобно: ' + A.v.map(fmt).join(', '));
+  if (gifts.length) lines.push('Подарок: ' + gifts.join('; '));
+  if (brings.length) lines.push('Принесу: ' + brings.join(', '));
+  lines.push('', 'Код для приложения «Взаимно»: VZ1.' + b64e(JSON.stringify({ e: E.id, n: A.n, r: A.r, v: A.v, w: A.w, b: A.b })));
+  return lines.join('\n');
+}
+
+document.addEventListener('input', e => { if (e.target.id === 'gname') { A.n = e.target.value.trim(); keep(); const s = $('send'); if (s) s.disabled = !(A.n && A.r); } });
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return; const ds = t.dataset;
+  if (ds.r) { A.r = ds.r; }
+  else if (ds.v) { A.v = A.v.includes(ds.v) ? A.v.filter(x => x !== ds.v) : A.v.concat(ds.v); }
+  else if (ds.wf) { A.w[ds.wf] = 'full'; }
+  else if (ds.wp) { const s = prompt('Сколько рублей добавите?', '500'); const n = Math.round(+String(s || '').replace(/\D/g, '')); if (n > 0) A.w[ds.wp] = n; }
+  else if (ds.wx) { delete A.w[ds.wx]; }
+  else if (ds.b) { A.b = A.b.includes(ds.b) ? A.b.filter(x => x !== ds.b) : A.b.concat(ds.b); }
+  else if (t.id === 'send') {
+    const m = message();
+    if (navigator.share) navigator.share({ text: m }).catch(() => { });
+    else if (navigator.clipboard) navigator.clipboard.writeText(m).then(() => toast('Ответ скопирован. Отправьте его хозяину'), () => toast('Не получилось скопировать'));
+    return;
+  } else return;
+  keep(); render();
+});
+render();
+</script></body></html>
