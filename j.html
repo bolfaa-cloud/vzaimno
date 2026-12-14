@@ -23,11 +23,13 @@ if (!D || !/^\d{6}$/.test(D.c || '')) m.innerHTML = '<div class="brand">Взаи
 else {
   const kid = D.a === 'island', app = kid ? 'Взаимно Остров' : 'Взаимно', pkg = kid ? 'ru.vzaimno.ostrov' : 'ru.vzaimno.app';
   const q = 'c=' + D.c + (D.s ? '&s=' + encodeURIComponent(D.s) : '');
-  const intent = `intent://join?${q}#Intent;scheme=vzaimno;package=${pkg};end`;
+  const intent = `intent://join?${q}#Intent;scheme=vzaimno;package=${pkg};end`, direct = `vzaimno://join?${q}`;
+  const inApp = /Telegram|WhatsApp|VKClient|vkontakte|Instagram|FBAN|FBAV|wv\)/i.test(navigator.userAgent);
   const code = D.c.slice(0, 3) + ' ' + D.c.slice(3);
   m.innerHTML = `<div class="brand">${app}</div>
     <h1>${kid ? 'Тебя зовут на остров 🏝' : 'Вас зовут во «Взаимно» 💞'}</h1>${D.n ? `<p>Приглашение от: ${esc(D.n)}</p>` : ''}
-    <div class="card"><a class="btn" href="${intent}">Открыть в приложении</a><p style="margin-top:12px">Код вставится сам</p></div>
+    <div class="card"><a class="btn" href="${intent}">Открыть в приложении</a><a class="btn ghost" href="${direct}">Не открылось? Ещё способ</a><p style="margin-top:12px">Код вставится сам</p>
+      ${inApp ? '<p style="color:#C2410C">Похоже, ссылка открыта внутри мессенджера. Если кнопки не срабатывают, нажмите ⋮ или «…» вверху и выберите «Открыть в браузере» (Chrome).</p>' : ''}</div>
     <div class="card"><p>Если приложения ещё нет</p><ol><li>Установите «${app}» из RuStore.</li><li>Вернитесь к этому сообщению и нажмите «Открыть в приложении».</li></ol>
       <p>Или введите код вручную в разделе «У меня есть код приглашения»:</p><div class="code">${code}</div>${D.s ? `<p>Адрес сервера: ${esc(D.s)}</p>` : ''}<p>Код действует 7 дней.</p></div>`;
 }
