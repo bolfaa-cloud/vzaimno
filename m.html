@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Момент · Взаимно</title><meta name="robots" content="noindex">
+<style>
+  :root { --ink: #2A1E33; --muted: #85778F; --soft: #FFF1EA; --grad: linear-gradient(90deg, #FF9A5C, #F2668E); }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; color: var(--ink); font: 15px/1.45 Nunito, "Segoe UI", Roboto, system-ui, sans-serif;
+    background: radial-gradient(90% 45% at 100% 0%, #FFB98F, transparent 60%), radial-gradient(80% 40% at 0% 30%, #FF9EC0, transparent 60%), radial-gradient(90% 45% at 60% 75%, #C9A8FF, transparent 65%), #FFE3D3; }
+  main { max-width: 460px; margin: 0 auto; padding: 18px 14px 40px; }
+  .brand { font-weight: 900; font-size: 15px; } .card { background: #fff; border-radius: 26px; padding: 16px; margin: 12px 0; box-shadow: 0 10px 28px rgba(120,50,80,.14); }
+  .who { display: flex; align-items: center; gap: 10px; } .who img { width: 46px; } .who b { display: block; } .who small { color: var(--muted); }
+  .txt { font-size: 18px; font-weight: 800; white-space: pre-line; margin: 12px 2px; } .ph { width: 100%; border-radius: 18px; display: block; }
+  .want { display: flex; align-items: center; gap: 10px; background: var(--soft); border-radius: 18px; padding: 12px; margin-top: 10px; } .want small { color: var(--muted); font-weight: 800; font-size: 12px; } .want b { display: block; }
+  input { width: 100%; font: inherit; padding: 12px 14px; border: 0; border-radius: 16px; background: var(--soft); margin: 8px 0; }
+  .btn { display: block; width: 100%; border: 0; border-radius: 16px; padding: 14px; background: var(--grad); color: #fff; font: inherit; font-weight: 900; font-size: 16px; cursor: pointer; }
+  .ok { background: #DDF5E8; color: #1F6B45; border-radius: 16px; padding: 12px; font-weight: 800; text-align: center; } .muted { color: var(--muted); } .foot { text-align: center; margin-top: 24px; font-size: 13px; font-weight: 700; color: var(--muted); } .foot a { color: var(--ink); }
+</style></head><body><main id="app"></main>
+<script>
+// Страница поста «Взаимно» для своих без приложения: момент, фото и «Хочу такое» с тайным «Подарю».
+const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const b64d = s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
+let E = null; try { E = JSON.parse(b64d(location.hash.slice(1))); } catch (e) { }
+const enc = d => btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const addLink = t => 'intent://add?d=' + enc(t) + '#Intent;scheme=vzaimno;package=ru.vzaimno.app;end';
+const LIVE = E && E.api && E.tok, API = LIVE ? E.api.replace(/\/+$/, '') + '/api/post/' + E.tok : null;
+const KEY = 'vz_post_' + (E && (E.tok || E.t)); let A = JSON.parse(localStorage.getItem(KEY) || '{}'), photo = null;
+function render() {
+  if (!E) { $('app').innerHTML = '<div class="card"><b>Ссылка неполная</b><p class="muted">Попросите прислать её ещё раз.</p></div>'; return; }
+  const w = E.w;
+  $('app').innerHTML = `<div class="brand">Взаимно</div><div class="card"><div class="who"><span style="font-size:34px">💞</span><div><b>${esc(E.by || '')}</b><small>делится моментом</small></div></div>
+    ${E.t ? `<div class="txt">${esc(E.t)}</div>` : ''}${E.tpl ? `<div class="want"><span style="font-size:30px">${E.tpl.type === 'ch' ? '🏆' : '🗺️'}</span><div style="flex:1"><small>${E.tpl.type === 'ch' ? 'Челлендж' : 'Квест'}</small><b>${esc(E.tpl.name)}</b>${E.tpl.desc ? `<span class="muted" style="font-size:13px">${esc(E.tpl.desc)}</span>` : ''}</div></div><a class="btn" style="text-align:center;text-decoration:none;margin-top:10px" href="${addLink(E.tpl)}">Добавить себе во «Взаимно»</a><p class="muted" style="font-size:12.5px;text-align:center">Откроется приложение «Взаимно». Если его нет — установите из RuStore.</p>` : ''}${photo ? `<img class="ph" src="${photo}">` : ''}
+    ${w ? `<div class="want"><span style="font-size:30px">🎁</span><div style="flex:1"><small>Хочу такое</small><b>${esc(w.t)}</b>${w.l ? `<a href="${esc(w.l)}" target="_blank" rel="noopener">посмотреть</a>` : ''}</div></div>
+      ${A.claimed ? '<p class="ok">Вы дарите это. Это секрет: автор не узнает 🤫</p>' : w.taken ? '<p class="ok">Это уже кто-то дарит 🎁</p>' : LIVE ? `<input id="n" placeholder="Как вас зовут" value="${esc(A.n || '')}"><button class="btn" id="go">Подарю</button><p class="muted" style="font-size:13px;text-align:center">Автор не узнает, кто дарит. Другие увидят, что подарок занят.</p>` : ''}` : ''}</div>
+    <p class="foot">Сделано во «Взаимно» — приложении, где копится тепло.</p>`;
+  const go = $('go'); if (go) go.onclick = claim;
+}
+async function claim() {
+  const n = ($('n').value || '').trim(); if (!n) return $('n').focus(); A.n = n;
+  try { const r = await fetch(API + '/claim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n }) }); const d = await r.json();
+    if (d.ok) A.claimed = true; else if (d.taken) E.w.taken = true; localStorage.setItem(KEY, JSON.stringify(A)); render(); } catch (e) { alert('Нет связи. Попробуйте ещё раз'); }
+}
+async function load() {
+  if (LIVE) { try { const r = await fetch(API); if (r.ok) { Object.assign(E, await r.json()); render(); if (E.ph) { const p = await fetch(API + '/photo'); if (p.ok) { photo = (await p.json()).data; render(); } } return; }
+    $('app').innerHTML = '<div class="card"><b>Пост скрыт или удалён</b><p class="muted">Автор мог оставить его только для себя.</p></div>'; return; } catch (e) { } }
+  render();
+}
+load();
+</script></body></html>
