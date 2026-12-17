@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тайный штаб — подарки на 23 февраля коллегам по жеребьёвке | Взаимно</title>
+<meta name="description" content="Поздравление на 23 февраля без хлопот: одни поздравляют, других поздравляют, каждый тайно дарит подарок по вишлисту. Бесплатно и без регистрации.">
+<meta property="og:title" content="Тайный штаб"><meta property="og:description" content="Поздравление на 23 февраля без хлопот: одни поздравляют, других поздравляют, каждый тайно дарит подарок по вишлисту. Бесплатно и без регистрации."><meta property="og:image" content="img/scenes/tyl_hero.webp">
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/home.css"><link rel="stylesheet" href="assets/holiday.css"><link rel="icon" href="img/e_star.webp">
+</head><body class="hol th-tyl" data-kind="gs" data-theme="tyl">
+<!-- страница собрана из tools/site_holiday.html скриптом tools/site_build.js — править там -->
+<div class="hcircle"><div class="parts" id="parts"></div></div>
+<div class="wrap" style="position:relative">
+  <header class="hnav"><a class="logo" href="./"><img src="img/e_star.webp" alt="">Тайный штаб</a>
+    <nav><a href="#about">Об игре</a><a href="#how">Как это работает</a><a href="#faq">Вопросы</a><a href="./">Взаимно</a></nav>
+    <a class="out" href="#create">Создать игру</a></header>
+  <section class="hhero"><div class="hcorner"></div>
+    <div class="htxt"><h1>Тайный штаб</h1><p class="sub">Подарки на 23 февраля без одинаковых носков: штаб тайно поздравит каждого защитника лично.</p><a class="hbtn" href="#create">Создать игру</a></div>
+    <div class="hart"><img class="scene float" src="img/scenes/tyl_hero.webp" alt=""></div>
+  </section>
+  <section class="hsec" id="about"><div class="ill"><img class="p float" src="img/scenes/tyl_about.webp" alt=""></div>
+    <div><h2>Об игре</h2><p>Участники делятся на штаб — тех, кто тайно готовит поздравления, — и защитников, которых поздравляют 23 февраля. Каждый из штаба дарит подарок одному защитнику по его вишлисту. Не нужно собирать деньги и придумывать общий подарок.</p></div></section>
+  <section class="hhow" id="how"><h2>Как это работает?</h2><ol><li><b>Создайте игру.</b> Название, бюджет и дата.</li><li><b>Отправьте ссылку в общий чат.</b> Каждый отметит, поздравляет он или поздравляют его 23 февраля, и впишет пару идей подарка.</li><li><b>Проведите жеребьёвку.</b> Каждый поздравляющий увидит своего получателя и его вишлист. Если поздравляющих меньше, кто-то подарит двоим.</li><li><b>Готовьте подарок.</b> Отметка «подарок готов» видна всем, а кто кому дарит — никому.</li></ol><a class="hbtn" href="#create">Создать игру</a></section>
+  <section class="hform" id="create"><div class="bag"><img src="img/e_star.webp" alt=""></div><div id="app"></div></section>
+  <section class="hfaq card faq" id="faq"><h2>Вопросы</h2><details><summary>Это бесплатно?</summary><p>Да. Создать игру и участвовать можно бесплатно.</p></details><details><summary>Нужно ли что-то устанавливать?</summary><p>Нет. Организатор создаёт игру на сайте, участники отвечают по ссылке в браузере.</p></details><details><summary>Узнает ли организатор, кто кому дарит?</summary><p>Нет. Пары нигде не показываются: каждый видит только своего получателя.</p></details><details><summary>Можно ли добавить участника после жеребьёвки?</summary><p>Нет, иначе пары перемешаются. Дождитесь, пока соберутся все.</p></details><details><summary>Сколько может быть участников?</summary><p>Хотя бы один поздравляющий и один, кого поздравляют 23 февраля. Всего до шестидесяти.</p></details></section>
+  <div class="card promo" style="max-width:680px;margin:0 auto 30px"><img src="img/e_heart.webp" alt=""><div><b>То же самое для пары и своих людей</b><p class="muted" style="margin:4px 0 0">Во «Взаимно» есть колоды желаний с тайными совпадениями, общий дом и вишлисты для близких. <a href="./">Подробнее</a></p></div></div>
+  <footer class="hfoot"><span class="hother"><a href="santa.html">Тайный Санта</a><a href="kupidon.html">Тайный Купидон</a><a href="shtab.html">Тайный штаб</a><a href="rycar.html">Тайный рыцарь</a><a href="skinutsya.html">Скинуться</a></span><span><a href="privacy.html">Политика конфиденциальности</a> · <a href="terms.html">Соглашение</a></span></footer>
+</div>
+<script>
+// частицы в большом круге
+(function () { const P = ["img/e_star.webp","★"]; const box = document.getElementById('parts');
+  box.innerHTML = Array.from({ length: 16 }, (_, i) => { const p = P[i % P.length]; return `<i style="left:${8 + Math.random() * 84}%;top:${8 + Math.random() * 84}%;animation-delay:${-Math.random() * 6}s;font-size:${18 + Math.random() * 22}px">${p.endsWith('.webp') ? `<img src="${p}" alt="">` : p}</i>`; }).join(''); })();
+</script>
+<script src="assets/config.js"></script><script src="assets/org.js"></script>
+</body></html>

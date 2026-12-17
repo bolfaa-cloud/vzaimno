@@ -1,5 +1,67 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Взаимно</title>
-<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FBF5F0;color:#2A1E33;font:16px/1.4 Nunito,"Segoe UI",Roboto,system-ui,sans-serif;text-align:center;padding:24px}
-h1{font-size:44px;margin:0;background:linear-gradient(90deg,#FF5C8A,#FF8A5C);-webkit-background-clip:text;background-clip:text;color:transparent}p{color:#85778F;font-weight:700}</style></head>
-<body><div><h1>Взаимно</h1><p>Маленькие тёплые дела для своих людей.<br>Скоро в RuStore.</p></div></body></html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Взаимно — приложение для пары и своих людей</title>
+<meta name="description" content="Узнайте, чего вы оба хотите, без неловких разговоров. Колоды желаний с тайными совпадениями, общий дом, вишлисты и тёплые записки от своих людей.">
+<meta property="og:title" content="Взаимно — всё взаимно"><meta property="og:description" content="Приложение для пары и своих людей: совпадения желаний, общий дом, вишлисты и тайные подарки.">
+<meta property="og:image" content="img/scr_deck.webp">
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/home.css"><link rel="icon" href="img/e_heart.webp">
+</head><body class="home">
+<div class="blob" style="width:520px;height:520px;background:#D5E1D3;left:-180px;top:120px"></div>
+<div class="blob" style="width:480px;height:480px;background:#EAD9C4;right:-160px;top:-80px"></div>
+<div class="wrap">
+  <header class="top"><a class="logo" href="./">Взаимно</a><nav class="links"><a class="hide" href="#how">Как это работает</a><a href="santa.html">Тайный Санта</a><a class="hide" href="skinutsya.html">Скинуться</a></nav></header>
+
+  <section class="h2hero">
+    <div><span class="tag">Всё взаимно</span><h1>Узнайте, чего <em>вы оба</em> хотите</h1>
+      <p class="lead">Каждый тайно отвечает на карточки желаний. Партнёр видит только то, что вы оба отметили «да». Без неловких разговоров и без отказов.</p>
+      <div class="cta"><span class="btn" aria-disabled="true">Скоро в RuStore</span><a class="btn ghost" href="santa.html">Тайный Санта онлайн →</a></div>
+      <p class="muted" style="font-size:14px;margin-top:14px">Попробуйте колоду справа: нажмите ♥ или ✕ 👉</p></div>
+    <div class="deckplay" id="deck">
+      <img class="hpet l float" src="img/pets/capybara_romantic.webp" alt=""><img class="hpet r float d2" src="img/pets/axolotl_dreamer.webp" alt="">
+      <img class="ficon float d3" src="img/e_heart.webp" style="left:6%;top:-10px" alt=""><img class="ficon float" src="img/e_star.webp" style="right:8%;bottom:110px;width:42px" alt="">
+      <div class="match" id="match"><div class="pets"><img src="img/pets/capybara_happy.webp" alt=""><img src="img/pets/axolotl_happy.webp" alt=""></div><b>Совпало! 💞</b><p id="mtext"></p></div>
+      <div class="dans"><button id="no" aria-label="Нет"><img src="img/ans_no.webp" alt=""></button><button class="yes" id="yes" aria-label="Да"><img src="img/e_heart.webp" alt=""></button></div>
+      <div class="dhint">«Нет» партнёр никогда не увидит</div>
+    </div>
+  </section>
+
+  <section id="how" class="steps3 reveal">
+    <div class="st"><div class="n">1</div><h3>Отвечаете тайно</h3><p>Шесть карточек в день: выходные, еда, поездки, быт, будущее. Больше 500 желаний.</p><img src="img/pets/capybara_sit.webp" alt=""></div>
+    <div class="st"><div class="n">2</div><h3>Видите совпадения</h3><p>Открываются только взаимные «да». Предлагать ничего не неловко.</p><img src="img/e_hearteyes.webp" alt="" style="width:90px"></div>
+    <div class="st"><div class="n">3</div><h3>Назначаете день</h3><p>Совпадение становится планом, а потом воспоминанием в вашей истории.</p><img src="img/s_cal.webp" alt="" style="width:96px"></div>
+  </section>
+
+  <section class="grow reveal">
+    <div style="text-align:center"><span class="tag">Общий дом</span><h2>Дом растёт вместе с вами</h2>
+      <p class="muted" style="max-width:560px;margin:0 auto">Каждое тёплое дело приносит тепло. На него вы обставляете комнаты и открываете кухню, сад, спальню, ванную и террасу.</p></div>
+    <div class="stage" id="stage"></div>
+    <div class="gsteps" id="gsteps"></div>
+  </section>
+
+  <section class="circle2 reveal">
+    <div><span class="tag">Свои люди</span><h2>Мама, друзья, брат — в одном тёплом круге</h2>
+      <p class="muted">Ближе к центру — те, с кем вы чаще на связи. Дни рождения, вишлисты, тёплые записки и тайное «Подарю». Родным не нужно ставить приложение: всё по ссылке.</p>
+      <div class="pols"><div class="pol"><div class="im"><img src="img/ui_capsule.webp" alt=""></div>Свеча с запахом инжира</div><div class="pol sec"><div class="im"><img src="img/s_gift.webp" alt=""></div>Пластинка<small>кто-то уже готовит</small></div><div class="pol"><div class="im"><img src="img/ui_cards.webp" alt=""></div>Книги о путешествиях</div></div></div>
+    <div class="orb" id="orb"><div class="ring r3"></div><div class="ring r2"></div><div class="ring r1"></div><img class="me" src="img/pets/capybara_happy.webp" alt="Я"><div class="spin" id="spin"></div>
+      <div class="note n1"><small>Бабушка</small>Горжусь тобой! Скоро приеду с пирогами</div><div class="note n2"><small>Кто-то из своих 💌</small>Ты умеешь слушать так, что сразу легче</div></div>
+  </section>
+
+  <section class="night reveal"><div class="stars" id="stars"></div>
+    <div class="ngrid"><div><span class="tag">Для семьи с детьми</span><h2 style="color:#EEF2EC">Остров для ребёнка и колода, где голосуют все</h2>
+      <p class="muted">Дела с картинками и тепло за старание. На тепло ребёнок строит свой остров: замок, маяк, карусель. А поездка в аквапарк случится, когда «да» скажут все.</p></div>
+      <div class="isl"><img src="img/isl/island.webp" alt="Остров ребёнка"><img class="it float" src="img/isl/balloon.webp" style="left:6%;top:-30px" alt=""><img class="it float d2" src="img/isl/rocket.webp" style="right:4%;top:-20px;width:70px" alt=""><img class="it float d3" src="img/isl/kite.webp" style="left:44%;top:-50px;width:70px" alt=""></div></div>
+  </section>
+
+  <section class="reveal"><div style="text-align:center;margin-bottom:20px"><span class="tag">Бесплатно и без приложения</span><h2>Подарки для компании прямо на сайте</h2></div>
+    <div class="tools">
+      <a class="tool santa" href="santa.html"><div class="snow"></div><h3>Тайный Санта</h3><p>Жеребьёвка за минуту, вишлисты участников. А ещё Тайный Купидон, штаб на 23 февраля и рыцарь на 8 Марта.</p><span class="go">Создать игру →</span><img class="float" src="img/s_gift.webp" alt=""></a>
+      <a class="tool chip" href="skinutsya.html"><h3>Скинуться на подарок</h3><p>Тайный сбор: кто сколько внёс и голосование за подарок.</p><span class="go">Создать сбор →</span><img class="float d2" src="img/ui_piggy.webp" alt=""></a>
+    </div></section>
+
+  <section class="zoo reveal"><h2>Выберите своего зверька</h2><p class="muted">Он живёт в вашем доме, переодевается и радуется вашим тёплым дням.</p>
+    <div class="row8" id="zoo"></div><span class="btn" aria-disabled="true">Скоро в RuStore</span></section>
+
+  <footer><span>© Взаимно</span><span><a href="privacy.html">Политика конфиденциальности</a> · <a href="terms.html">Пользовательское соглашение</a> · <a href="mailto:[почта]">[почта]</a></span></footer>
+</div>
+<script src="assets/home.js"></script>
+</body></html>

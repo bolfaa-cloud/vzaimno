@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Взаимно</title><meta name="robots" content="noindex">
+<style>
+  :root { --ink: #1F2A24; --muted: #6B776E; --soft: #ECE8DE; --grad: linear-gradient(90deg, #2F7D5B, #3C8A7E); }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; color: var(--ink); font: 15px/1.45 Nunito, "Segoe UI", Roboto, system-ui, sans-serif;
+    background: radial-gradient(90% 45% at 100% 0%, #E6DAC4, transparent 60%), radial-gradient(80% 40% at 0% 30%, #D5E1D3, transparent 60%), #F3EFE7; }
+  main { max-width: 460px; margin: 0 auto; padding: 18px 14px 40px; }
+  .brand { font-weight: 900; font-size: 15px; } .card { background: #FFFDF9; border-radius: 26px; padding: 16px; margin: 12px 0; box-shadow: 0 10px 28px rgba(40,60,40,.10); }
+  .who { display: flex; align-items: center; gap: 10px; } .who .pet { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg,#EAD9C4,#D6E0CF); overflow: hidden; display: flex; align-items: flex-end; justify-content: center; flex: none; box-shadow: 0 0 0 3px #fff; }
+  .who .pet span { font-size: 28px; align-self: center; } .who b { display: block; font-size: 17px; } .who small { color: var(--muted); }
+  .deck { border-radius: 26px; padding: 18px; color: #fff; min-height: 230px; position: relative; background: linear-gradient(150deg, #2F7D5B, #2A6A60); box-shadow: 0 14px 30px rgba(30,70,50,.25); transition: transform .25s, opacity .25s; }
+  .deck .tag { display: inline-block; background: rgba(255,255,255,.25); border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: 900; }
+  .deck h2 { font-size: 25px; line-height: 1.15; margin: 14px 0; } .deck .hint { position: absolute; left: 18px; right: 18px; bottom: 14px; font-size: 13px; font-weight: 800; opacity: .95; }
+  .deck.fly-l { transform: translateX(-120%) rotate(-14deg); opacity: 0; } .deck.fly-r { transform: translateX(120%) rotate(14deg); opacity: 0; }
+  .ans { display: flex; justify-content: center; gap: 22px; margin: 16px 0 6px; } .ans button { width: 66px; height: 66px; border-radius: 50%; border: 0; background: #fff; font-size: 30px; box-shadow: 0 8px 18px rgba(120,50,80,.18); cursor: pointer; } .ans .yes { width: 80px; height: 80px; font-size: 38px; }
+  input, textarea { width: 100%; font: inherit; padding: 12px 14px; border: 0; border-radius: 16px; background: var(--soft); margin: 8px 0; } textarea { min-height: 84px; resize: vertical; }
+  .pres { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; } .pres button { border: 0; background: #ECE8DE; border-radius: 12px; padding: 7px 10px; font: inherit; font-weight: 800; font-size: 13.5px; color: #2F6B4F; cursor: pointer; }
+  .btn { display: block; width: 100%; border: 0; border-radius: 16px; padding: 14px; background: var(--grad); color: #fff; font: inherit; font-weight: 900; font-size: 16px; cursor: pointer; margin-top: 8px; }
+  .btn.ghost { background: #ECE8DE; color: #2F6B4F; }
+  .item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #F3ECF0; } .item:first-of-type { border-top: 0; } .item .grow { flex: 1; } .item b { display: block; }
+  .item button { border: 0; border-radius: 12px; padding: 9px 12px; background: var(--grad); color: #fff; font: inherit; font-weight: 900; cursor: pointer; }
+  .tg { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; margin: 6px 0; }
+  .ok { background: #DDF5E8; color: #1F6B45; border-radius: 16px; padding: 12px; font-weight: 800; text-align: center; } .muted { color: var(--muted); } .small { font-size: 13px; }
+  .dots { display: flex; gap: 4px; justify-content: center; margin-top: 6px; } .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(0,0,0,.12); } .dots i.on { background: #2F7D5B; }
+  .foot { text-align: center; margin-top: 24px; font-size: 13px; font-weight: 700; color: var(--muted); } .err { color: #B3261E; font-weight: 800; }
+.hero { position: relative; overflow: hidden; border-radius: 26px; padding: 18px 110px 18px 18px; margin: 12px 0; color: #fff; background: linear-gradient(150deg, #2F7D5B, #2A6A60); }
+  .hero small { display: block; font-weight: 800; opacity: .9; } .hero h2 { margin: 4px 0; font-size: 26px; } .hero .gift { position: absolute; right: 14px; bottom: 10px; font-size: 64px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: #ECE8DE; border-radius: 99px; padding: 5px 11px; font-weight: 800; font-size: 13px; margin: 0 6px 6px 0; }
+  .wi { display: flex; justify-content: space-between; align-items: center; background: #ECE8DE; border-radius: 14px; padding: 10px 12px; margin: 6px 0; font-weight: 800; }
+  .wi button, .x { border: 0; background: none; font-size: 18px; color: var(--muted); cursor: pointer; }
+  .lock { background: #F2E3D2; color: #9A4E2A; border-radius: 14px; padding: 10px 12px; font-weight: 800; font-size: 13.5px; margin: 12px 0; }
+  .bar { height: 12px; border-radius: 99px; background: #ECE8DE; overflow: hidden; margin: 8px 0 4px; } .bar i { display: block; height: 100%; background: var(--grad); }
+  .r2 { display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid #ECE8DE; font-weight: 800; }
+  .vote { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; padding: 10px 2px; border-top: 1px solid #ECE8DE; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+  .vote .grow { flex: 1; } .vote small { display: block; color: var(--muted); } .vote.on b::before { content: '✓ '; color: #2F7D5B; }
+  .row { display: flex; gap: 8px; align-items: center; } .row input { flex: 1; } .row .btn { width: auto; margin: 0; padding: 12px 14px; font-size: 14px; }
+  /* праздничные игры: цвета праздника, сцена сверху, частицы */
+  body.th { background: #fff; } body.th .card { box-shadow: 0 10px 30px rgba(30,40,60,.08); border: 1px solid #F0F0F0; }
+  body.th-santa { --acc: #D63A33; --blob: #DCEBF8; } body.th-cupid { --acc: #E0456F; --blob: #FBDDE6; } body.th-tyl { --acc: #2C5BAE; --blob: #DCE5F5; }
+  body.th-knight { --acc: #E0577F; --blob: #E3F0D8; } body.th-chip { --acc: #C9683E; --blob: #F7E4D4; }
+  body.th .btn { background: var(--acc); } body.th .btn.ghost { background: var(--blob); color: var(--ink); } body.th .hero { background: var(--acc); }
+  body.th .pres button { background: var(--blob); color: var(--ink); } body.th .bar i { background: var(--acc); } body.th .vote.on b::before { color: var(--acc); }
+  .vtop { position: relative; text-align: center; margin: 4px 0 -6px; } .vtop::before { content: ''; position: absolute; left: 50%; top: 52%; width: 290px; height: 290px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--blob); }
+  .vtop img { position: relative; width: 280px; max-width: 80%; animation: vf 6s ease-in-out infinite; filter: drop-shadow(0 16px 20px rgba(0,0,0,.15)); }
+  .vtop h1 { position: relative; margin: 4px 0 0; font-size: 28px; } .vtop p { position: relative; margin: 2px 0 0; color: var(--muted); font-weight: 800; font-size: 14px; }
+  @keyframes vf { 50% { transform: translateY(-10px); } }
+  .vparts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; } .vparts i { position: absolute; top: -30px; font-style: normal; animation: vfall linear infinite; opacity: .5; }
+  .vparts img { width: 100%; } @keyframes vfall { to { transform: translateY(110vh) rotate(240deg); } } main { position: relative; z-index: 1; }
+</style></head><body><main id="app"></main>
+<script>
+// Страница «свои люди» без приложения: колода «вместе», тёплая записка, вишлист с тайным «Подарю».
+const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const b64d = s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
+let E = null; try { E = JSON.parse(b64d(location.hash.slice(1))); } catch (e) { }
+const API = E && E.api && E.tok ? E.api.replace(/\/+$/, '') + '/api/v/' + E.tok : null;
+const KEY = 'vz_v_' + (E && E.tok); let A = JSON.parse(localStorage.getItem(KEY) || '{}'); A.a = A.a || {};
+const TH = { santa: ['Тайный Санта', 'Новый год', '🎁'], cupid: ['Тайный Купидон', '14 февраля', '💘'], tyl: ['Тайный штаб', '23 февраля', '⭐'], knight: ['Тайный рыцарь', '8 Марта', '🌷'] };
+const SCN = { santa: 'santa', cupid: 'cupid', tyl: 'tyl', knight: 'knight' }, PRT = { santa: ['❄'], cupid: ['♥'], tyl: ['★'], knight: ['🌷'], chip: ['●'] }, PCL = { santa: '#9CC3E6', cupid: '#F08AA8', tyl: '#F2C14E', knight: '#E0577F', chip: '#E3B23C' };
+function themeUp() { if (!P || (P.type !== 'gs' && P.type !== 'gc')) return; const th = P.type === 'gc' ? 'chip' : (P.theme || 'santa'); if (document.body.dataset.th === th) return;
+  document.body.dataset.th = th; document.body.className = 'th th-' + th; const box = document.createElement('div'); box.className = 'vparts';
+  box.innerHTML = Array.from({ length: 16 }, () => `<i style="left:${Math.random() * 100}%;color:${PCL[th]};font-size:${12 + Math.random() * 18}px;animation-duration:${10 + Math.random() * 12}s;animation-delay:${-Math.random() * 20}s">${PRT[th][0]}</i>`).join(''); document.body.appendChild(box); }
+const vtop = (sc, h, sub) => `<div class="vtop"><img src="img/scenes/${sc}_hero.webp" alt="" onerror="this.remove()"><h1>${h}</h1><p>${sub}</p></div>`;
+const rub = n => (+n || 0).toLocaleString('ru-RU') + ' ₽', fd = d => d ? new Date(d + 'T12:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) : '';
+const save = () => localStorage.setItem(KEY, JSON.stringify(A));
+const PETS = { cat: '🐱', dog: '🐶', bunny: '🐰', capybara: '🦫', axolotl: '🦎', gecko: '🦎', sloth: '🦥', hedgehog: '🦔' };
+const pet = m => `<span class="pet"><span>${PETS[m && m.animal] || '💛'}</span></span>`;
+const NOTE_ADULT = ['Спасибо, что ты есть', 'Помню, как мы…', 'С тобой спокойно', 'Горжусь тобой', 'Ты лучше всех умеешь…'];
+const NOTE_KID = ['Горжусь тобой!', 'Ты молодец!', 'Скучаю, скоро увидимся', 'Обнимаю крепко', 'Ты самый лучший человечек'];
+let P = null, i = 0, err = '';
+const shell = h => `<div class="brand">Взаимно</div>${h}<p class="foot">Сделано во «Взаимно» — приложении, где копится тепло.</p>`;
+const notePart = (kid, withName) => `<div class="pres">${(kid ? NOTE_KID : NOTE_ADULT).map(t => `<button data-p="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+  <textarea id="t" maxlength="200" placeholder="Своими словами — только тёплое">${esc(A.t || '')}</textarea>
+  ${withName ? `<input id="n" maxlength="40" placeholder="Ваше имя${kid ? '' : ' (можно не писать)'}" value="${esc(A.n || '')}">` : ''}
+  ${withName && !kid ? `<label class="tg"><input type="checkbox" id="anon" style="width:auto;margin:0" ${A.anon ? 'checked' : ''}> Отправить без имени</label>` : ''}`;
+function render() {
+  if (!E || !API) return $('app').innerHTML = shell('<div class="card"><b>Ссылка неполная</b><p class="muted">Попросите прислать её ещё раз.</p></div>');
+  if (!P) return $('app').innerHTML = shell(`<div class="card"><p class="muted">${err ? `<span class="err">${esc(err)}</span>` : 'Загружаем…'}</p></div>`);
+  let h = '';
+  if (P.type === 'vd') {
+    const cards = P.cards || [], left = cards.filter(c => !(c[0] in A.a));
+    h = `<div class="card"><div class="who">${pet(P.from)}<div><b>${esc(P.from.name)} зовёт вас</b><small>Отметьте, что хочется сделать вместе</small></div></div></div>`;
+    if (A.sent) h += `<div class="card"><p class="ok">Готово! Если совпадёт, ${esc(P.from.name)} узнает и напишет вам 💞</p><p class="muted small">Совпадения видно во «Взаимно». Скоро приложение будет в RuStore.</p></div>`;
+    else if (left.length) { const c = left[0], n = cards.length - left.length;
+      h += `<div class="deck" id="deck"><span class="tag">${esc(P.deck || 'Вместе')} · ${n + 1} из ${cards.length}</span><h2>${esc(c[1])}</h2><div class="hint">Совпадёт, только если «да» скажете и вы, и ${esc(P.from.name)}</div></div>
+        <div class="ans"><button data-v="0" aria-label="Нет">✖️</button><button class="yes" data-v="1" aria-label="Да">❤️</button></div><p class="muted small" style="text-align:center">«Нет» никто не увидит</p>
+        <div class="dots">${cards.map(x => `<i class="${x[0] in A.a ? 'on' : ''}"></i>`).join('')}</div>`; }
+    else h += `<div class="card"><b>Оставить тёплую записку?</b><p class="muted small">Это необязательно, но очень приятно</p>${notePart(false, false)}
+      <input id="n" maxlength="40" placeholder="Ваше имя" value="${esc(A.n || P.to || '')}">${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="btn" id="go">Отправить ответы</button></div>`;
+  } else if (P.type === 'gs') {
+    const me = P.me, T = TH[P.theme] || TH.santa, rl = P.recvs || (P.recv ? [P.recv] : []);
+    h = vtop(SCN[P.theme] || 'santa', esc(P.title), `${T[0]} · ${T[1]}${P.budget ? ' · до ' + rub(P.budget) : ''}${P.date ? ' · обмен ' + fd(P.date) : ''}`);
+    if (!me) h += P.drawn ? `<div class="card"><p class="muted">Жеребьёвка уже прошла, присоединиться нельзя.</p></div>`
+      : `<div class="card"><b>Участвовать</b><p class="muted small">${P.split ? `Одни поздравляют, других поздравляют ${T[1]}. Каждый поздравляющий тайно дарит подарок.` : 'Каждый дарит подарок одному человеку и не знает, кто дарит ему.'}</p><input id="n" maxlength="40" placeholder="Ваше имя" value="${esc(A.n || '')}">
+        ${P.split ? `<div class="pres">${[['g', 'Я поздравляю'], ['r', 'Поздравляют меня ' + T[1]]].map(([r, n]) => `<button data-role="${r}" style="${A.role === r ? 'background:#2F7D5B;color:#fff' : ''}">${n}</button>`).join('')}</div>` : ''}
+        ${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="btn" data-g="join">Участвовать</button></div>`;
+    else {
+      h += rl.length ? `<div class="hero"><small>${rl.length > 1 ? 'Ваши получатели' : 'Ваш получатель'}</small><h2>${rl.map(r => esc(r.name)).join(' и ')}</h2><small>${P.budget ? 'до ' + rub(P.budget) : ''}</small><span class="gift">${T[2]}</span></div>
+        <div class="card">${rl.map(r => `<b>Вишлист: ${esc(r.name)}</b>${(r.wl || []).map(w => `<div class="wi">${esc(w.t)}</div>`).join('') || '<p class="muted small">Идей пока нет.</p>'}`).join('<br>')}
+        <button class="btn ${me.ready ? 'ghost' : ''}" data-g="ready">${me.ready ? 'Подарок готов ✓' : 'Отметить: подарок готов'}</button></div>`
+        : P.drawn && me.role === 'r' ? `<div class="hero"><small>${T[0]}</small><h2>Вас поздравят!</h2><small>Кто — узнаете ${T[1]}</small><span class="gift">${T[2]}</span></div>`
+        : `<div class="card"><p class="muted">Жеребьёвка ещё не прошла. Организатор проведёт её, когда соберутся все. Загляните сюда позже по этой же ссылке.</p></div>`;
+      if (!(P.split && me.role === 'g')) h += `<div class="card"><b>Мой вишлист${P.split ? '' : ' для дарителя'}</b>${(me.wl || []).map(w => `<div class="wi">${esc(w.t)}<button data-wd="${w.id}" aria-label="Убрать">×</button></div>`).join('') || '<p class="muted small">Добавьте 2–3 идеи, чтобы тому, кто дарит, было проще.</p>'}
+        <div class="row"><input id="wl" maxlength="80" placeholder="Например, тёплые носки"><button class="btn" data-g="wl">Добавить</button></div>${err ? `<p class="err">${esc(err)}</p>` : ''}</div>`;
+    }
+    const ch = l => l.map(m => `<span class="chip">${m.ready ? '✓ ' : ''}${esc(m.name)}</span>`).join('');
+    h += `<div class="card"><b>Участники · ${P.members.length}</b><div style="margin-top:8px">${P.split ? `<p class="muted small">Поздравляют</p>${ch(P.members.filter(m => m.role !== 'r'))}<p class="muted small">Поздравляем ${T[1]}</p>${ch(P.members.filter(m => m.role === 'r'))}` : ch(P.members)}</div>${P.drawn ? '<p class="muted small">✓ — подарок готов</p>' : ''}</div>`;
+  } else if (P.type === 'gc') {
+    const me = P.me, p = P.goal ? Math.min(100, Math.round(P.total / P.goal * 100)) : 0, best = (P.ideas || []).slice().sort((a, b) => b.votes - a.votes)[0];
+    h = vtop('chip', esc(P.title), 'тайный сбор на подарок') + `<div class="lock">🔒 Тот, кому дарим, этот сбор не видит.</div><div class="card">
+      <p style="margin:8px 0 0;font-weight:900">Собрано ${rub(P.total)}${P.goal ? ' из ' + rub(P.goal) : ''}</p>${P.goal ? `<div class="bar"><i style="width:${p}%"></i></div>` : ''}${P.until ? `<p class="muted small">до ${fd(P.until)}</p>` : ''}
+      ${P.members.map(m => `<div class="r2"><span>${me && m.id === me.id ? 'Вы' : esc(m.name)}</span><span>${m.sum ? rub(m.sum) : '—'}</span></div>`).join('')}</div>`;
+    if (!me) h += `<div class="card"><b>Скинуться</b><input id="n" maxlength="40" placeholder="Ваше имя" value="${esc(A.n || '')}">${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="btn" data-g="join">Участвовать</button></div>`;
+    else h += `<div class="card"><b>Сколько вношу</b><div class="row"><input id="sum" type="number" inputmode="numeric" placeholder="₽" value="${me.sum || ''}"><button class="btn" data-g="sum">Сохранить</button></div><p class="muted small">Деньги переводятся организатору как обычно. Здесь только учёт.</p></div>
+      <div class="card"><b>Что дарим · голосуем</b>${(P.ideas || []).map(i => `<button class="vote ${me.vote === i.id ? 'on' : ''}" data-iv="${i.id}"><div class="grow"><b>${esc(i.t)}</b><small>голосов: ${i.votes}</small></div>${best && best.id === i.id && i.votes ? '<span class="chip">лидер</span>' : ''}</button>`).join('') || '<p class="muted small">Идей пока нет. Предложите первую.</p>'}
+      <div class="row"><input id="idea" maxlength="80" placeholder="Ваша идея подарка"><button class="btn" data-g="idea">Добавить</button></div>${err ? `<p class="err">${esc(err)}</p>` : ''}</div>`;
+  } else if (P.type === 'nt') {
+    h = `<div class="card"><div class="who">${pet(P.to)}<div><b>Тёплая записка · ${esc(P.to.name)}</b><small>${P.to.kid ? 'Она приплывёт бутылкой к острову 💌' : 'Она ляжет в шкатулку записок 💌'}</small></div></div></div>`;
+    h += A.sent ? `<div class="card"><p class="ok">Записка отправлена! Спасибо за тепло 💛</p><button class="btn ghost" id="more">Написать ещё одну</button></div>`
+      : `<div class="card">${notePart(P.to.kid, true)}${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="btn" id="go">Отправить</button></div>`;
+  } else {
+    h = `<div class="card"><div class="who">${pet(P.to)}<div><b>${P.type === 'kw' ? 'Что хочет' : 'Вишлист ·'} ${esc(P.to.name)}</b><small>${esc(P.to.name)} не узнает, кто дарит, до праздника 🤫</small></div></div></div>
+      <div class="card"><input id="n" maxlength="40" placeholder="Ваше имя — его увидят только в праздник" value="${esc(A.n || '')}">${err ? `<p class="err">${esc(err)}</p>` : ''}
+      ${(P.items || []).map(w => `<div class="item"><div class="grow"><b>${esc(w.t)}</b>${w.link ? `<a class="small" href="${esc(w.link)}" target="_blank" rel="noopener">посмотреть</a>` : ''}</div>${(A.mine || []).includes(w.id) ? '<span class="ok small">Вы дарите 🤫</span>' : w.taken ? '<span class="muted small">уже кто-то дарит</span>' : `<button data-w="${esc(w.id)}">Подарю тайно</button>`}</div>`).join('') || '<p class="muted">Список пока пуст.</p>'}</div>`;
+  }
+  themeUp(); $('app').innerHTML = shell(h);
+  document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => vote(b.dataset.v));
+  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const t = $('t'); t.value = b.dataset.p; t.focus(); });
+  document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => claim(b.dataset.w));
+  document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => gAct(b.dataset.g));
+  document.querySelectorAll('[data-role]').forEach(b => b.onclick = () => { A.n = (($('n') || {}).value || '').trim(); A.role = b.dataset.role; save(); render(); });
+  document.querySelectorAll('[data-wd]').forEach(b => b.onclick = () => gPost({ act: 'wldel', wid: b.dataset.wd }));
+  document.querySelectorAll('[data-iv]').forEach(b => b.onclick = () => gPost({ act: 'vote', iid: P.me && P.me.vote === b.dataset.iv ? null : b.dataset.iv }));
+  const go = $('go'); if (go) go.onclick = send; const more = $('more'); if (more) more.onclick = () => { A.sent = false; A.t = ''; save(); render(); };
+}
+function vote(v) { const left = P.cards.filter(c => !(c[0] in A.a)); if (!left.length) return; const d = $('deck'); if (d) d.classList.add(v === '1' ? 'fly-r' : 'fly-l');
+  setTimeout(() => { A.a[left[0][0]] = +v; save(); render(); }, 230); }
+async function post(body) { err = ''; try { const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); const d = await r.json().catch(() => ({}));
+  if (!r.ok) err = d.error || 'Не получилось. Попробуйте ещё раз'; return r.ok ? d : null; } catch (e) { err = 'Нет связи. Попробуйте ещё раз'; return null; } }
+async function send() {
+  const t = ($('t') || {}).value || '', n = (($('n') || {}).value || '').trim(), anon = ($('anon') || {}).checked;
+  A.t = t; A.n = n; A.anon = anon; save();
+  const body = P.type === 'vd' ? { n, a: A.a, t: t.trim() || undefined } : { n, t: t.trim(), anon: anon ? 1 : 0 };
+  if (P.type === 'nt' && !body.t) { err = 'Напишите пару тёплых слов'; return render(); }
+  const d = await post(body); if (d && d.ok) { A.sent = true; A.t = ''; save(); } render();
+}
+async function claim(wid) { const n = (($('n') || {}).value || '').trim(); if (!n) { err = 'Как вас зовут?'; return render(); } A.n = n;
+  const d = await post({ n, wid }); if (d && d.ok) (A.mine = A.mine || []).push(wid); else if (d && d.taken) { const w = P.items.find(x => x.id === wid); if (w) w.taken = true; } save(); render(); }
+async function gPost(body) { body.mid = A.mid; const d = await post(body); if (d && d.ok) { if (d.mid) { A.mid = d.mid; save(); } if (d.view) P = d.view; } render(); }
+function gAct(a) {
+  if (a === 'join') { const n = (($('n') || {}).value || '').trim(); if (!n) { err = 'Как вас зовут?'; return render(); } A.n = n; save(); if (P.split && !A.role) { err = 'Выберите: вы поздравляете или поздравляют вас'; return render(); } return gPost({ act: 'join', n, role: P.split ? A.role : undefined }); }
+  if (a === 'wl') { const t = (($('wl') || {}).value || '').trim(); if (!t) return; return gPost({ act: 'wl', t }); }
+  if (a === 'ready') return gPost({ act: 'ready', v: P.me && P.me.ready ? 0 : 1 });
+  if (a === 'sum') return gPost({ act: 'sum', sum: +(($('sum') || {}).value || 0) });
+  if (a === 'idea') { const t = (($('idea') || {}).value || '').trim(); if (!t) return; return gPost({ act: 'idea', t }); }
+}
+async function load() { render(); if (!API) return; try { const r = await fetch(API + (A.mid ? '?m=' + encodeURIComponent(A.mid) : '')); const d = await r.json(); if (r.ok) P = d; else err = d.error || 'Ссылка устарела'; } catch (e) { err = 'Нет связи с сервером'; } render(); }
+load();
+</script></body></html>

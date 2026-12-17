@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Скинуться на подарок онлайн — тайный сбор с голосованием | Взаимно</title>
+<meta name="description" content="Соберите деньги на подарок коллеге, учителю или другу: кто сколько внёс, идеи и голосование за подарок. Тот, кому дарим, сбор не видит. Бесплатно и без регистрации.">
+<meta property="og:title" content="Скинуться на подарок"><meta property="og:description" content="Соберите деньги на подарок коллеге, учителю или другу: кто сколько внёс, идеи и голосование за подарок. Тот, кому дарим, сбор не видит. Бесплатно и без регистрации."><meta property="og:image" content="img/scenes/chip_hero.webp">
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/home.css"><link rel="stylesheet" href="assets/holiday.css"><link rel="icon" href="img/ui_piggy.webp">
+</head><body class="hol th-chip" data-kind="gc" data-theme="">
+<!-- страница собрана из tools/site_holiday.html скриптом tools/site_build.js — править там -->
+<div class="hcircle"><div class="parts" id="parts"></div></div>
+<div class="wrap" style="position:relative">
+  <header class="hnav"><a class="logo" href="./"><img src="img/ui_piggy.webp" alt="">Скинуться на подарок</a>
+    <nav><a href="#about">Об игре</a><a href="#how">Как это работает</a><a href="#faq">Вопросы</a><a href="./">Взаимно</a></nav>
+    <a class="out" href="#create">Создать сбор</a></header>
+  <section class="hhero"><div class="hcorner"></div>
+    <div class="htxt"><h1>Скинуться на подарок</h1><p class="sub">Тайный сбор на подарок: кто сколько внёс и голосование за идею. Тот, кому дарим, ничего не узнает.</p><a class="hbtn" href="#create">Создать сбор</a></div>
+    <div class="hart"><img class="scene float" src="img/scenes/chip_hero.webp" alt=""></div>
+  </section>
+  <section class="hsec" id="about"><div class="ill"><img class="p float" src="img/scenes/chip_about.webp" alt=""></div>
+    <div><h2>Об игре</h2><p>Для дня рождения коллеги, учителя или друга. Все видят, сколько собрано и кто внёс, предлагают идеи и голосуют. Деньги переводятся организатору как обычно: сайт только ведёт учёт и через себя деньги не проводит.</p></div></section>
+  <section class="hhow" id="how"><h2>Как это работает?</h2><ol><li><b>Создайте сбор.</b> Цель и срок можно не указывать.</li><li><b>Отправьте ссылку тем, кто скидывается.</b> Тому, кому дарим, — не отправляйте 🙂</li><li><b>Каждый отмечает свою сумму</b> и голосует за идею подарка.</li><li><b>Деньги переводятся организатору как обычно.</b> Здесь только учёт.</li></ol><a class="hbtn" href="#create">Создать сбор</a></section>
+  <section class="hform" id="create"><div class="bag"><img src="img/ui_piggy.webp" alt=""></div><div id="app"></div></section>
+  <section class="hfaq card faq" id="faq"><h2>Вопросы</h2><details><summary>Сайт принимает деньги?</summary><p>Нет. Переводы идут напрямую организатору удобным способом, здесь только видно, кто сколько внёс.</p></details><details><summary>Увидит ли сбор тот, кому дарим?</summary><p>Только если ему отправят ссылку. Без ссылки сбор найти нельзя.</p></details><details><summary>Можно предложить свою идею?</summary><p>Да. Любой участник может добавить идею, а голос автора сразу засчитывается за неё.</p></details></section>
+  <div class="card promo" style="max-width:680px;margin:0 auto 30px"><img src="img/e_heart.webp" alt=""><div><b>То же самое для пары и своих людей</b><p class="muted" style="margin:4px 0 0">Во «Взаимно» есть колоды желаний с тайными совпадениями, общий дом и вишлисты для близких. <a href="./">Подробнее</a></p></div></div>
+  <footer class="hfoot"><span class="hother"><a href="santa.html">Тайный Санта</a><a href="kupidon.html">Тайный Купидон</a><a href="shtab.html">Тайный штаб</a><a href="rycar.html">Тайный рыцарь</a><a href="skinutsya.html">Скинуться</a></span><span><a href="privacy.html">Политика конфиденциальности</a> · <a href="terms.html">Соглашение</a></span></footer>
+</div>
+<script>
+// частицы в большом круге
+(function () { const P = ["img/e_star.webp","●"]; const box = document.getElementById('parts');
+  box.innerHTML = Array.from({ length: 16 }, (_, i) => { const p = P[i % P.length]; return `<i style="left:${8 + Math.random() * 84}%;top:${8 + Math.random() * 84}%;animation-delay:${-Math.random() * 6}s;font-size:${18 + Math.random() * 22}px">${p.endsWith('.webp') ? `<img src="${p}" alt="">` : p}</i>`; }).join(''); })();
+</script>
+<script src="assets/config.js"></script><script src="assets/org.js"></script>
+</body></html>
