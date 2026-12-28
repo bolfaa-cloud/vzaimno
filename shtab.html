@@ -3,7 +3,7 @@
 <title>Тайный штаб — подарки на 23 февраля коллегам по жеребьёвке | Взаимно</title>
 <meta name="description" content="Поздравление на 23 февраля без хлопот: одни поздравляют, других поздравляют, каждый тайно дарит подарок по вишлисту. Бесплатно и без регистрации.">
 <meta property="og:title" content="Тайный штаб"><meta property="og:description" content="Поздравление на 23 февраля без хлопот: одни поздравляют, других поздравляют, каждый тайно дарит подарок по вишлисту. Бесплатно и без регистрации."><meta property="og:image" content="img/scenes/tyl_hero.webp">
-<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/home.css"><link rel="stylesheet" href="assets/holiday.css"><link rel="icon" href="img/e_star.webp">
+<link rel="stylesheet" href="assets/site.css?v=08194e62"><link rel="stylesheet" href="assets/home.css?v=ba010f35"><link rel="stylesheet" href="assets/holiday.css?v=51e2bd04"><link rel="icon" href="img/e_star.webp">
 </head><body class="hol th-tyl" data-kind="gs" data-theme="tyl">
 <!-- страница собрана из tools/site_holiday.html скриптом tools/site_build.js — править там -->
 <div class="hcircle"><div class="parts" id="parts"></div></div>
@@ -12,7 +12,7 @@
     <nav><a href="#about">Об игре</a><a href="#how">Как это работает</a><a href="#faq">Вопросы</a><a href="./">Взаимно</a></nav>
     <a class="out" href="#create">Создать игру</a></header>
   <section class="hhero"><div class="hcorner"></div>
-    <div class="htxt"><h1>Тайный штаб</h1><p class="sub">Подарки на 23 февраля без одинаковых носков: штаб тайно поздравит каждого защитника лично.</p><a class="hbtn" href="#create">Создать игру</a></div>
+    <div class="htxt"><h1>Тайный штаб</h1><p class="sub">Подарки на 23 февраля без одинаковых носков: штаб тайно поздравит каждого защитника лично.</p><div class="hpick" aria-label="Праздник"><a href="santa.html" data-th="santa"><img src="img/s_gift.webp" alt="">Новый год</a><a href="kupidon.html" data-th="cupid"><img src="img/e_heart.webp" alt="">14 февраля</a><a href="shtab.html" data-th="tyl" class="on" aria-current="page"><img src="img/e_star.webp" alt="">23 февраля</a><a href="rycar.html" data-th="knight"><img src="img/ui_balloons.webp" alt="">8 Марта</a></div><a class="hbtn" href="#create">Создать игру</a></div>
     <div class="hart"><img class="scene float" src="img/scenes/tyl_hero.webp" alt=""></div>
   </section>
   <section class="hsec" id="about"><div class="ill"><img class="p float" src="img/scenes/tyl_about.webp" alt=""></div>
@@ -28,5 +28,5 @@
 (function () { const P = ["img/e_star.webp","★"]; const box = document.getElementById('parts');
   box.innerHTML = Array.from({ length: 16 }, (_, i) => { const p = P[i % P.length]; return `<i style="left:${8 + Math.random() * 84}%;top:${8 + Math.random() * 84}%;animation-delay:${-Math.random() * 6}s;font-size:${18 + Math.random() * 22}px">${p.endsWith('.webp') ? `<img src="${p}" alt="">` : p}</i>`; }).join(''); })();
 </script>
-<script src="assets/config.js"></script><script src="assets/org.js"></script>
+<script src="assets/config.js?v=3c8a2380"></script><script src="assets/org.js?v=2febf542"></script>
 </body></html>

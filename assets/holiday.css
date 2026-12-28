@@ -74,3 +74,19 @@ body.room .hform { padding-top: 10px; } body.room .hnav .out { display: none; }
 body.hol .hhero, body.hol .hsec, body.hol .hhow, body.hol .hfaq, body.hol .bag, body.hol .hcircle { transition: opacity .22s, transform .22s; }
 body.hol.swap .hhero, body.hol.swap .hsec, body.hol.swap .hhow, body.hol.swap .hfaq, body.hol.swap .bag, body.hol.swap .hcircle { opacity: 0; transform: translateY(8px); }
 @media (prefers-reduced-motion: reduce) { body.hol * { transition: none !important; } }
+
+/* праздник виден и у самой формы: герои, название и цвет меняются прямо перед глазами */
+html { overflow-x: hidden; } body.hol { position: relative; overflow-x: clip; }
+.hform { transition: background .3s; } .hform::before { content: ''; position: absolute; inset: 0 -50vw; background: linear-gradient(180deg, transparent, var(--blob) 90px, var(--blob) calc(100% - 90px), transparent); z-index: 0; transition: background .3s; }
+body.room .hform::before { display: none; } .hform .bag { background: var(--blob2); }
+.fhead { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 190px; margin: -6px 0 16px; padding: 0 0 0 22px; border-radius: 20px; background: var(--acc); color: #fff; overflow: hidden; }
+.fhead h2 { margin: 0 0 6px; color: #fff; font-size: 27px; line-height: 1.12; } .fhead p { margin: 0; font-weight: 800; font-size: 15px; } .fhead > div { flex: 0 1 46%; position: relative; z-index: 1; }
+.fhead img { flex: 0 0 auto; width: 52%; height: 178px; object-fit: contain; object-position: center bottom; align-self: flex-end; margin-right: 6px; animation: fhin .45s cubic-bezier(.2,.9,.3,1.2); } @keyframes fhin { from { transform: translateY(26px) scale(.92); opacity: 0; } }
+.fhead::before { content: ''; position: absolute; right: -30px; top: -20px; width: 300px; height: 300px; border-radius: 50%; background: var(--blob); }
+.fhead img { position: relative; z-index: 1; }
+body.hol .thpick button.on { background: var(--blob); border-color: var(--acc); }
+.hpick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; max-width: 440px; }
+.hpick a { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px 8px 9px; border-radius: 99px; background: #fff; border: 2px solid var(--blob); color: var(--ink); font-weight: 800; font-size: 15px; text-decoration: none; } .hpick a img { width: 24px; height: 24px; object-fit: contain; }
+.hpick a.on { background: var(--acc); border-color: var(--acc); color: #fff; } .hpick a:hover:not(.on) { border-color: var(--acc); }
+@media (max-width: 480px) { .fhead { height: 158px; padding-left: 14px; } .fhead::before { width: 176px; height: 176px; right: -14px; top: -4px; } .fhead > div { flex-basis: 43%; } .fhead h2 { font-size: 20px; } .fhead p { font-size: 13px; } .fhead img { height: 148px; } }
+@media (prefers-reduced-motion: reduce) { .fhead img { animation: none; } }

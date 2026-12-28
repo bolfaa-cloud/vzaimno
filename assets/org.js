@@ -73,18 +73,18 @@
   const fillForm = v => { if (v) ['fTitle', 'fSum', 'fDate', 'fName', 'fMail'].forEach(k => { const e = $(k); if (e && v[k] !== undefined && !(k === 'fTitle' && v.auto)) e.value = v[k]; }); };
   const pageOf = th => cache[th] || (cache[th] = fetch(PAGE[th]).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => { const d = new DOMParser().parseFromString(t, 'text/html'); d.querySelectorAll('img').forEach(i => { new Image().src = i.getAttribute('src'); }); return d; }).catch(e => { delete cache[th]; throw e; }));
   let turn = 0;
-  async function switchTo(th, push) {
+  async function switchTo(th, push, top) {
     if (th === document.body.dataset.theme || !PAGE[th]) return; const my = ++turn, form = readForm(); document.body.classList.add('swap');
     try {
       const d = await pageOf(th), pics = [...d.querySelectorAll('.scene, #about img, .bag img')].map(i => new Promise(r => { const n = new Image(); n.onload = n.onerror = r; n.src = i.getAttribute('src'); }));
       await Promise.race([Promise.all(pics), new Promise(r => setTimeout(r, 1200))]);
-      if (my !== turn) return; const app = $('app'), was = app.getBoundingClientRect().top;
+      if (my !== turn) return; const app = $('app'), at = () => (top ? document.querySelector('.hhero') : app).getBoundingClientRect().top, was = at();
       document.title = d.title; ['meta[name=description]', 'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[property="og:image"]', 'link[rel=icon]'].forEach(q => { const a = document.querySelector(q), b = d.querySelector(q); if (a && b) a.replaceWith(b.cloneNode(true)); });
       ['.hnav', '.hhero', '#about', '#how', '#create .bag', '#faq', '.hfoot'].forEach(q => { const a = document.querySelector(q), b = d.querySelector(q); if (a && b) a.replaceWith(document.importNode(b, true)); });
       document.body.className = d.body.className + ' swap'; document.body.dataset.theme = th; theme = th;
       const js = [...d.querySelectorAll('script')].map(x => x.textContent).find(t => t.includes("getElementById('parts')")); if (js) { const x = document.createElement('script'); x.textContent = js; document.body.appendChild(x).remove(); }
       if (push) history.pushState({ th }, '', PAGE[th]); renderForm(form);
-      const hold = () => { const dy = app.getBoundingClientRect().top - was; if (Math.abs(dy) > 1) scrollBy({ top: dy, behavior: 'instant' }); };   // форма остаётся под пальцем, даже если картинка выше дорисовалась позже
+      const hold = () => { const dy = at() - was; if (Math.abs(dy) > 1) scrollBy({ top: dy, behavior: 'instant' }); };   // форма остаётся под пальцем, даже если картинка выше дорисовалась позже
       hold(); document.querySelectorAll('.scene, #about img').forEach(i => i.complete || i.addEventListener('load', hold, { once: true })); requestAnimationFrame(hold); setTimeout(hold, 120);
       requestAnimationFrame(() => document.body.classList.remove('swap'));
     } catch (e) { sessionStorage.setItem(DRAFT, JSON.stringify(form)); location.href = PAGE[th] + '#create'; }   // не вышло без перезагрузки — обычный переход
@@ -93,7 +93,7 @@
   function renderForm(v = $('f') && readForm()) {
     room(false);
     $('app').innerHTML = `${games.length ? `<div class="card"><h3>${KIND === 'gs' ? 'Ваши игры' : 'Ваши сборы'}</h3>${games.map((g, i) => `<p><a href="#" data-open="${i}">${esc(g.title)}</a></p>`).join('')}</div>` : ''}
-      <form class="card" id="f"><h2>${KIND === 'gs' ? 'Создать игру' : 'Создать сбор'}</h2>
+      <form class="card" id="f">${KIND === 'gs' ? `<div class="fhead"><div><h2>${TH[theme][0]}</h2><p>Создайте игру на ${TH[theme][1].replace(' ', '\u00a0')}</p></div><img src="img/scenes/${SC[theme]}_hero.webp" alt=""></div>` : '<h2>Создать сбор</h2>'}
         ${KIND === 'gs' ? `<div class="thpick">${Object.entries(TH).map(([id, t]) => `<button type="button" class="${id === theme ? 'on' : ''}" data-th="${id}"><b>${t[0]}</b><small>${t[1]}</small></button>`).join('')}</div>` : ''}
         <label>${KIND === 'gs' ? 'Название' : 'На что собираем'}<input id="fTitle" maxlength="60" value="${KIND === 'gs' ? esc(TH[theme][0] + ' на работе') : ''}" placeholder="${KIND === 'gs' ? TH[theme][0] + ' на работе' : 'Подарок Лене на день рождения'}"></label>
         ${KIND === 'gs' && TH[theme][2] ? `<label>Вы в этой игре</label><div class="thpick two">${[['g', 'Я поздравляю'], ['r', 'Поздравляют меня ' + TH[theme][1]]].map(([r, n]) => `<button type="button" class="${role === r ? 'on' : ''}" data-role="${r}"><b>${n}</b></button>`).join('')}</div>` : ''}
@@ -104,7 +104,7 @@
         ${err ? `<p class="err">${esc(err)}</p>` : ''}<p><button class="btn" type="submit">${KIND === 'gs' ? 'Создать и получить ссылку' : 'Создать сбор'}</button></p>
         <p class="muted" style="font-size:14px">Без регистрации. Игра сохранится в этом браузере.</p></form>`;
     $('f').onsubmit = create; fillForm(v); const dr = sessionStorage.getItem(DRAFT); if (dr) { sessionStorage.removeItem(DRAFT); fillForm(JSON.parse(dr)); }
-    document.querySelectorAll('[data-th]').forEach(b => { b.onclick = () => switchTo(b.dataset.th, true); b.onpointerenter = () => { pageOf(b.dataset.th).catch(() => { }); }; });
+    document.querySelectorAll('[data-th]').forEach(b => { b.onclick = ev => { ev.preventDefault(); switchTo(b.dataset.th, true, !b.closest('#app')); }; b.onpointerenter = () => { pageOf(b.dataset.th).catch(() => { }); }; });
     document.querySelectorAll('[data-role]').forEach(b => b.onclick = () => { role = b.dataset.role; renderForm(); });
     document.querySelectorAll('[data-open]').forEach(a => a.onclick = ev => { ev.preventDefault(); cur = games[+a.dataset.open]; render(); });
   }
