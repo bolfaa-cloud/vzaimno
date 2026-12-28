@@ -69,3 +69,8 @@ body.room .hform { padding-top: 10px; } body.room .hnav .out { display: none; }
 /* узкий экран: текст «Об игре» не прячется под кругом */
 .hsec > div:last-child, .hhow, .hform { position: relative; z-index: 1; }
 @media (max-width: 860px) { .hsec .ill::before { width: 300px; height: 300px; left: -60px; } .hsec .ill { height: 260px; } }
+
+/* смена праздника: мягкое затухание, пока подставляется новая страница */
+body.hol .hhero, body.hol .hsec, body.hol .hhow, body.hol .hfaq, body.hol .bag, body.hol .hcircle { transition: opacity .22s, transform .22s; }
+body.hol.swap .hhero, body.hol.swap .hsec, body.hol.swap .hhow, body.hol.swap .hfaq, body.hol.swap .bag, body.hol.swap .hcircle { opacity: 0; transform: translateY(8px); }
+@media (prefers-reduced-motion: reduce) { body.hol * { transition: none !important; } }

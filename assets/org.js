@@ -67,7 +67,30 @@
   // «комната игры»: когда игра открыта, рекламные блоки страницы прячутся, панель игры — наверху
   const SC = { santa: 'santa', cupid: 'cupid', tyl: 'tyl', knight: 'knight', chip: 'chip' };
   const room = on => { document.body.classList.toggle('room', on); if (on) scrollTo(0, 0); };
-  function renderForm() {
+  // ---------- смена праздника: вся страница сразу — картинки, цвета, тексты, вопросы, адрес и заголовок; введённое в форму остаётся ----------
+  const PAGE = { santa: 'santa.html', cupid: 'kupidon.html', tyl: 'shtab.html', knight: 'rycar.html' }, DRAFT = 'vz_org_draft', cache = {};
+  const readForm = () => { const v = {}; ['fTitle', 'fSum', 'fDate', 'fName', 'fMail'].forEach(k => { const e = $(k); if (e) v[k] = e.value; }); v.auto = v.fTitle === TH[theme][0] + ' на работе'; return v; };
+  const fillForm = v => { if (v) ['fTitle', 'fSum', 'fDate', 'fName', 'fMail'].forEach(k => { const e = $(k); if (e && v[k] !== undefined && !(k === 'fTitle' && v.auto)) e.value = v[k]; }); };
+  const pageOf = th => cache[th] || (cache[th] = fetch(PAGE[th]).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => { const d = new DOMParser().parseFromString(t, 'text/html'); d.querySelectorAll('img').forEach(i => { new Image().src = i.getAttribute('src'); }); return d; }).catch(e => { delete cache[th]; throw e; }));
+  let turn = 0;
+  async function switchTo(th, push) {
+    if (th === document.body.dataset.theme || !PAGE[th]) return; const my = ++turn, form = readForm(); document.body.classList.add('swap');
+    try {
+      const d = await pageOf(th), pics = [...d.querySelectorAll('.scene, #about img, .bag img')].map(i => new Promise(r => { const n = new Image(); n.onload = n.onerror = r; n.src = i.getAttribute('src'); }));
+      await Promise.race([Promise.all(pics), new Promise(r => setTimeout(r, 1200))]);
+      if (my !== turn) return; const app = $('app'), was = app.getBoundingClientRect().top;
+      document.title = d.title; ['meta[name=description]', 'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[property="og:image"]', 'link[rel=icon]'].forEach(q => { const a = document.querySelector(q), b = d.querySelector(q); if (a && b) a.replaceWith(b.cloneNode(true)); });
+      ['.hnav', '.hhero', '#about', '#how', '#create .bag', '#faq', '.hfoot'].forEach(q => { const a = document.querySelector(q), b = d.querySelector(q); if (a && b) a.replaceWith(document.importNode(b, true)); });
+      document.body.className = d.body.className + ' swap'; document.body.dataset.theme = th; theme = th;
+      const js = [...d.querySelectorAll('script')].map(x => x.textContent).find(t => t.includes("getElementById('parts')")); if (js) { const x = document.createElement('script'); x.textContent = js; document.body.appendChild(x).remove(); }
+      if (push) history.pushState({ th }, '', PAGE[th]); renderForm(form);
+      const hold = () => { const dy = app.getBoundingClientRect().top - was; if (Math.abs(dy) > 1) scrollBy({ top: dy, behavior: 'instant' }); };   // форма остаётся под пальцем, даже если картинка выше дорисовалась позже
+      hold(); document.querySelectorAll('.scene, #about img').forEach(i => i.complete || i.addEventListener('load', hold, { once: true })); requestAnimationFrame(hold); setTimeout(hold, 120);
+      requestAnimationFrame(() => document.body.classList.remove('swap'));
+    } catch (e) { sessionStorage.setItem(DRAFT, JSON.stringify(form)); location.href = PAGE[th] + '#create'; }   // не вышло без перезагрузки — обычный переход
+  }
+  if (KIND === 'gs') addEventListener('popstate', () => { if (location.hash) return; const f = location.pathname.split('/').pop(), th = Object.keys(PAGE).find(k => PAGE[k] === f); if (th && !cur) switchTo(th, false); });
+  function renderForm(v = $('f') && readForm()) {
     room(false);
     $('app').innerHTML = `${games.length ? `<div class="card"><h3>${KIND === 'gs' ? 'Ваши игры' : 'Ваши сборы'}</h3>${games.map((g, i) => `<p><a href="#" data-open="${i}">${esc(g.title)}</a></p>`).join('')}</div>` : ''}
       <form class="card" id="f"><h2>${KIND === 'gs' ? 'Создать игру' : 'Создать сбор'}</h2>
@@ -80,8 +103,8 @@
         <label>Почта для уведомлений <span class="muted" style="font-weight:700">— необязательно</span><input id="fMail" type="email" maxlength="120" placeholder="Напишем, когда участники соберутся"></label>
         ${err ? `<p class="err">${esc(err)}</p>` : ''}<p><button class="btn" type="submit">${KIND === 'gs' ? 'Создать и получить ссылку' : 'Создать сбор'}</button></p>
         <p class="muted" style="font-size:14px">Без регистрации. Игра сохранится в этом браузере.</p></form>`;
-    $('f').onsubmit = create;
-    document.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { theme = b.dataset.th; document.body.className = document.body.className.replace(/th-\w+/, 'th-' + (theme === 'santa' ? 'santa' : theme)); renderForm(); });
+    $('f').onsubmit = create; fillForm(v); const dr = sessionStorage.getItem(DRAFT); if (dr) { sessionStorage.removeItem(DRAFT); fillForm(JSON.parse(dr)); }
+    document.querySelectorAll('[data-th]').forEach(b => { b.onclick = () => switchTo(b.dataset.th, true); b.onpointerenter = () => { pageOf(b.dataset.th).catch(() => { }); }; });
     document.querySelectorAll('[data-role]').forEach(b => b.onclick = () => { role = b.dataset.role; renderForm(); });
     document.querySelectorAll('[data-open]').forEach(a => a.onclick = ev => { ev.preventDefault(); cur = games[+a.dataset.open]; render(); });
   }

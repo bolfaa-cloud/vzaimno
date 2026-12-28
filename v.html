@@ -48,6 +48,9 @@
   @keyframes vf { 50% { transform: translateY(-10px); } }
   .vparts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; } .vparts i { position: absolute; top: -30px; font-style: normal; animation: vfall linear infinite; opacity: .5; }
   .vparts img { width: 100%; } @keyframes vfall { to { transform: translateY(110vh) rotate(240deg); } } main { position: relative; z-index: 1; }
+  .ans3 { display: flex; justify-content: center; align-items: flex-end; gap: 20px; margin: 18px 0 4px; } .ans3 button { border: 0; background: none; font: inherit; font-weight: 800; font-size: 14px; color: var(--muted); } .ans3 span { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: #fff; font-size: 25px; margin: 0 auto 6px; box-shadow: 0 8px 20px rgba(30,60,45,.14); } .ans3 .yes span { width: 78px; height: 78px; font-size: 33px; background: #2F7D5B; }
+  .lnk { display: block; margin: 8px auto; border: 0; background: none; font: inherit; font-size: 14px; color: var(--muted); text-decoration: underline; padding: 8px; } .won { text-align: center; } .won h1 { font-size: 30px; margin: 4px 0 12px; } .won .duo { display: flex; justify-content: center; align-items: flex-end; } .won .duo img { height: 128px; } .won .duo img + img { margin-left: -14px; }
+  .mt { background: #EEF3EA; border-radius: 16px; padding: 12px 14px; font-weight: 800; text-align: left; margin: 8px 0; } .code { font-size: 42px; font-weight: 900; letter-spacing: 3px; margin: 8px 0; }
 </style></head><body><main id="app"></main>
 <script>
 // Страница «свои люди» без приложения: колода «вместе», тёплая записка, вишлист с тайным «Подарю».
@@ -78,7 +81,21 @@ function render() {
   if (!E || !API) return $('app').innerHTML = shell('<div class="card"><b>Ссылка неполная</b><p class="muted">Попросите прислать её ещё раз.</p></div>');
   if (!P) return $('app').innerHTML = shell(`<div class="card"><p class="muted">${err ? `<span class="err">${esc(err)}</span>` : 'Загружаем…'}</p></div>`);
   let h = '';
-  if (P.type === 'vd') {
+  if (P.type === 'pd') {
+    const skip = A.skip = A.skip || {}, ans = A.p = A.p || {}, open = P.cards.filter(c => !ans[c[0]] && !skip[c[0]]), got = Object.keys(ans).length, f = esc(P.from.name), ios = /iPhone|iPad|iPod/.test(navigator.userAgent), M = P.matches || [];
+    if (open.length) { const c = open[0], total = P.cards.length, n = total - open.length;
+      h = (n || P.done ? '' : `<div class="card"><div class="who"><img src="img/pets/capybara_happy.webp" alt="" width="58" onerror="this.remove()"><div><b>${f} ждёт ваших ответов</b><small>${total} ${total < 5 ? 'карточки' : 'карточек'}, одна минута. Откроется только то, чего хотите вы оба</small></div></div></div>`)
+        + `<div class="deck" id="deck"><span class="tag">${c[2] ? esc(c[2]) + ' · ' : ''}${n + 1} из ${total}</span><h2>${esc(c[1])}</h2><div class="hint">«Нет» останется тайной</div></div>
+        <div class="ans3"><button data-pd="no"><span>✖️</span>Нет</button><button data-pd="yes" class="yes"><span>❤️</span>Да</button><button data-pd="maybe"><span>🤔</span>Может</button></div><button class="lnk" data-pd="skip">Пропустить</button>`; }
+    else if (got) h = `<div class="card" style="text-align:center"><b>Готово, осталось сравнить</b><p class="muted small">Покажем только совпадения.</p>${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="btn" id="pdgo">Узнать, что совпало</button></div>`;
+    else if (!P.done) h = `<div class="card"><b>Все карточки пропущены</b><p class="muted small">Чтобы узнать, что совпало, нужен хотя бы один ответ.</p><button class="btn" id="pdre">Вернуться к карточкам</button></div>`;
+    else { h = `<div class="card won"><div class="duo"><img src="img/pets/capybara_happy.webp" alt="" onerror="this.remove()"><img src="img/pets/axolotl_happy.webp" alt="" onerror="this.remove()"></div><h1>${M.length ? `Совпало: ${M.length}!` : 'Пока без совпадений'}</h1>
+        ${M.length ? M.map(t => `<div class="mt">❤️ ${esc(t)}</div>`).join('') : '<p class="muted">Так бывает на первых карточках. Новые появятся здесь же, по этой ссылке.</p>'}<p class="muted small">Про остальные ответы не узнает никто.</p></div>`;
+      h += P.joined ? `<div class="card"><p class="muted">Вы уже вместе в приложении. Новые карточки ждут там.</p></div>`
+        : ios ? `<div class="card"><b>Сохраните эту ссылку</b><p class="muted small">Приложения для iPhone пока нет, но играть можно и так: ${f} отвечает у себя, а новые карточки для вас появляются на этой странице.</p></div>`
+        : A.code ? `<div class="card" style="text-align:center"><b>Ваш код для входа</b><div class="code">${A.code.slice(0, 3)} ${A.code.slice(3)}</div><p class="muted small">Действует сутки. Установите приложение, нажмите «У меня есть код приглашения» и введите его. Ответы уже сохранены.</p><a class="btn" href="download.html" style="text-decoration:none">Скачать для Android</a></div>`
+        : `<div class="card"><b>Дальше интереснее вдвоём</b><p class="muted small">В приложении у вас будет общий дом, новые карточки каждый день и выбор ужина. Можно остаться и здесь: новые карточки придут на эту же страницу.</p>${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="btn" id="pdcode">Установить приложение</button></div>`; }
+  } else if (P.type === 'vd') {
     const cards = P.cards || [], left = cards.filter(c => !(c[0] in A.a));
     h = `<div class="card"><div class="who">${pet(P.from)}<div><b>${esc(P.from.name)} зовёт вас</b><small>Отметьте, что хочется сделать вместе</small></div></div></div>`;
     if (A.sent) h += `<div class="card"><p class="ok">Готово! Если совпадёт, ${esc(P.from.name)} узнает и напишет вам 💞</p><p class="muted small">Совпадения видно во «Взаимно». Скоро приложение будет в RuStore.</p></div>`;
@@ -132,6 +149,11 @@ function render() {
   document.querySelectorAll('[data-role]').forEach(b => b.onclick = () => { A.n = (($('n') || {}).value || '').trim(); A.role = b.dataset.role; save(); render(); });
   document.querySelectorAll('[data-wd]').forEach(b => b.onclick = () => gPost({ act: 'wldel', wid: b.dataset.wd }));
   document.querySelectorAll('[data-iv]').forEach(b => b.onclick = () => gPost({ act: 'vote', iid: P.me && P.me.vote === b.dataset.iv ? null : b.dataset.iv }));
+  document.querySelectorAll('[data-pd]').forEach(b => b.onclick = () => { const v = b.dataset.pd, c = P.cards.find(c => !A.p[c[0]] && !A.skip[c[0]]); if (!c || A.fly) return; A.fly = 1; const d = $('deck'); if (d) d.classList.add(v === 'no' || v === 'skip' ? 'fly-l' : 'fly-r');
+    setTimeout(() => { A.fly = 0; if (v === 'skip') A.skip[c[0]] = 1; else A.p[c[0]] = v; save(); render(); }, 220); });
+  const pg = $('pdgo'); if (pg) pg.onclick = async () => { pg.disabled = true; const d = await post({ a: A.p }); if (d && d.ok) { A.p = {}; P = d.view; save(); } render(); };
+  const pr = $('pdre'); if (pr) pr.onclick = () => { A.skip = {}; save(); render(); };
+  const pc = $('pdcode'); if (pc) pc.onclick = async () => { pc.disabled = true; const d = await post({ act: 'code' }); if (d && d.code) { A.code = d.code; } render(); };
   const go = $('go'); if (go) go.onclick = send; const more = $('more'); if (more) more.onclick = () => { A.sent = false; A.t = ''; save(); render(); };
 }
 function vote(v) { const left = P.cards.filter(c => !(c[0] in A.a)); if (!left.length) return; const d = $('deck'); if (d) d.classList.add(v === '1' ? 'fly-r' : 'fly-l');
@@ -155,6 +177,6 @@ function gAct(a) {
   if (a === 'sum') return gPost({ act: 'sum', sum: +(($('sum') || {}).value || 0) });
   if (a === 'idea') { const t = (($('idea') || {}).value || '').trim(); if (!t) return; return gPost({ act: 'idea', t }); }
 }
-async function load() { render(); if (!API) return; try { const r = await fetch(API + (A.mid ? '?m=' + encodeURIComponent(A.mid) : '')); const d = await r.json(); if (r.ok) P = d; else err = d.error || 'Ссылка устарела'; } catch (e) { err = 'Нет связи с сервером'; } render(); }
+async function load() { render(); if (!API) return; try { const r = await fetch(API + (A.mid ? '?m=' + encodeURIComponent(A.mid) : A.seen ? '' : '?first=1')); const d = await r.json(); if (r.ok) { P = d; if (!A.seen) { A.seen = 1; save(); } if (P.type === 'pd' && !P.cards.length) A.skip = {}; } else err = d.error || 'Ссылка устарела'; } catch (e) { err = 'Нет связи с сервером'; } render(); }
 load();
 </script></body></html>
