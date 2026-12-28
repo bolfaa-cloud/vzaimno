@@ -2,15 +2,18 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Приглашение во «Взаимно»</title><meta name="robots" content="noindex">
 <style>
-  :root { --bg: #FBF5F1; --ink: #2A1E33; --mut: #7A6E86; --acc: #7B4FF0; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 Nunito, "Segoe UI", Roboto, system-ui, sans-serif; }
+  :root { --bg: radial-gradient(90% 45% at 100% 0%, #E6DAC4, transparent 60%), radial-gradient(80% 40% at 0% 30%, #D5E1D3, transparent 60%), #F3EFE7; --ink: #1F2A24; --mut: #5F6B62; --card: #FFFDF9; --brand: #2F7D5B; --btn: linear-gradient(90deg, #2F7D5B, #3C8A7E); --ghost: #ECE8DE; --ghostink: #2F6B4F; }
+  /* приглашение ребёнка — в цветах «Острова» */
+  body.kid { --bg: #EEF4FF; --ink: #2B2340; --mut: #6B6880; --card: #fff; --brand: #7B4FF0; --btn: #7B4FF0; --ghost: #F0E8FF; --ghostink: #6A3FE0; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font: 15px/1.45 Nunito, "Segoe UI", Roboto, system-ui, sans-serif; }
   main { max-width: 440px; margin: 0 auto; padding: 28px 18px 40px; text-align: center; }
-  .brand { font-weight: 900; font-size: 30px; background: linear-gradient(90deg, #FF5C8A, #FF8A5C); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .brand { font-weight: 900; font-size: 30px; color: var(--brand); }
   h1 { font-size: 24px; margin: 14px 0 6px; } p { margin: 6px 0; color: var(--mut); font-weight: 700; }
-  .card { background: #fff; border-radius: 24px; padding: 20px; margin: 18px 0; box-shadow: 0 4px 18px rgba(60, 30, 80, .07); }
+  .card { background: var(--card); border-radius: 24px; padding: 20px; margin: 18px 0; box-shadow: 0 4px 18px rgba(40, 60, 40, .10); }
   .code { font-size: 38px; font-weight: 900; letter-spacing: .12em; color: var(--ink); margin: 6px 0; }
-  .btn { display: block; width: 100%; border: 0; border-radius: 18px; padding: 16px; font: inherit; font-weight: 900; font-size: 17px; background: var(--acc); color: #fff; text-decoration: none; margin-top: 12px; }
-  .btn.ghost { background: #F0E8FF; color: var(--acc); }
+  * { box-sizing: border-box; }
+  .btn { display: block; width: 100%; border: 0; border-radius: 18px; padding: 16px; font: inherit; font-weight: 900; font-size: 17px; background: var(--btn); color: #fff; text-decoration: none; margin-top: 12px; }
+  .btn.ghost { background: var(--ghost); color: var(--ghostink); }
   ol { text-align: left; color: var(--ink); font-weight: 700; padding-left: 20px; } li { margin: 6px 0; }
 </style></head><body><main id="m"></main>
 <script>
@@ -26,11 +29,12 @@ else {
   const intent = `intent://join?${q}#Intent;scheme=vzaimno;package=${pkg};end`, direct = `vzaimno://join?${q}`;
   const inApp = /Telegram|WhatsApp|VKClient|vkontakte|Instagram|FBAN|FBAV|wv\)/i.test(navigator.userAgent);
   const code = D.c.slice(0, 3) + ' ' + D.c.slice(3);
+  document.body.classList.toggle('kid', kid);
   m.innerHTML = `<div class="brand">${app}</div>
     <h1>${kid ? 'Тебя зовут на остров 🏝' : 'Вас зовут во «Взаимно» 💞'}</h1>${D.n ? `<p>Приглашение от: ${esc(D.n)}</p>` : ''}
     <div class="card"><a class="btn" href="${intent}">Открыть в приложении</a><a class="btn ghost" href="${direct}">Не открылось? Ещё способ</a><p style="margin-top:12px">Код вставится сам</p>
       ${inApp ? '<p style="color:#C2410C">Похоже, ссылка открыта внутри мессенджера. Если кнопки не срабатывают, нажмите ⋮ или «…» вверху и выберите «Открыть в браузере» (Chrome).</p>' : ''}</div>
-    <div class="card"><p>Если приложения ещё нет</p><ol><li>Установите «${app}» из RuStore.</li><li>Вернитесь к этому сообщению и нажмите «Открыть в приложении».</li></ol>
+    <div class="card"><p>Если приложения ещё нет</p><ol><li>Скачайте «${app}» и установите.</li><li>Вернитесь к этому сообщению и нажмите «Открыть в приложении».</li></ol><a class="btn ghost" href="https://vzaimnoapp.ru/download.html">Скачать приложение</a>
       <p>Или введите код вручную в разделе «У меня есть код приглашения»:</p><div class="code">${code}</div>${D.s ? `<p>Адрес сервера: ${esc(D.s)}</p>` : ''}<p>Код действует 7 дней.</p></div>`;
 }
 </script></body></html>
