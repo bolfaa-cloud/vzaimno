@@ -63,6 +63,7 @@
     catch (x) { err = x.message; } render();
   }
 
+  const FLOW = '<div style="margin-top:12px"><a class="btn ghost small" href="https://bit-do.ru/2701-1001328-K9vvU1gypsVJ?erid=2SDnjbyhNvQ" target="_blank" rel="noopener sponsored">💐 Цветы и подарки во Flowwow</a><p class="muted" style="font-size:12px;margin:6px 0 0;overflow-wrap:anywhere">Реклама · flowwow.com · erid: 2SDnjbyhNvQ</p></div>';   // партнёрская ссылка, та же, что в js/data.js
   const canDraw = x => TH[x.theme] && TH[x.theme][2] ? x.members.some(m => m.role === 'r') && x.members.some(m => m.role !== 'r') : x.members.length >= 3;
   // «комната игры»: когда игра открыта, рекламные блоки страницы прячутся, панель игры – наверху
   const SC = { santa: 'santa', cupid: 'cupid', tyl: 'tyl', knight: 'knight', chip: 'chip' };
@@ -127,14 +128,14 @@
           : `<p class="muted">${canDraw(x) ? '' : T[2] ? 'Нужны и поздравляющие, и те, кого поздравляем. ' : 'Нужно хотя бы трое. '}Когда все соберутся, проведите жеребьёвку.</p><button class="btn" id="draw" ${canDraw(x) ? '' : 'disabled'}>Провести жеребьёвку</button>`}
         ${err ? `<p class="err">${esc(err)}</p>` : ''}</div>
         ${(() => { const me = x.members.find(m => m.id === HOST) || {}, rcv = T[2] && me.role === 'r';
-          return `<div class="card"><h3>${rcv ? 'Вас поздравят ' + T[1] : 'Вы тоже участвуете'}</h3><p class="muted">${rcv ? 'Добавьте пару идей, чтобы тому, кто дарит, было проще.' : x.draw ? 'Ваш получатель и его вишлист – по ссылке ниже.' : T[2] ? 'Вы поздравляете. Получателя увидите после жеребьёвки.' : 'Добавьте пару идей для того, кто будет дарить.'}</p><a class="btn ghost" href="${esc(mine)}" target="_blank">${rcv || !x.draw ? 'Мой вишлист' : 'Мой получатель'}</a></div>`; })()}`;
+          return `<div class="card"><h3>${rcv ? 'Вас поздравят ' + T[1] : 'Вы тоже участвуете'}</h3><p class="muted">${rcv ? 'Добавьте пару идей, чтобы тому, кто дарит, было проще.' : x.draw ? 'Ваш получатель и его вишлист – по ссылке ниже.' : T[2] ? 'Вы поздравляете. Получателя увидите после жеребьёвки.' : 'Добавьте пару идей для того, кто будет дарить.'}</p><a class="btn ghost" href="${esc(mine)}" target="_blank">${rcv || !x.draw ? 'Мой вишлист' : 'Мой получатель'}</a>${x.draw && !rcv ? FLOW : ''}</div>`; })()}`;
     } else {
       const tot = x.members.reduce((a, m) => a + (+m.sum || 0), 0), p = x.goal ? Math.min(100, Math.round(tot / x.goal * 100)) : 0, votes = i => x.members.filter(m => m.vote === i).length;
       body = `<div class="lock">🔒 Тот, кому дарим, этот сбор не видит. Ссылку получат только те, кто скидывается.</div>
         <div class="card"><h3>Собрано ${rub(tot)}${x.goal ? ' из ' + rub(x.goal) : ''}</h3>${x.goal ? `<div class="bar"><i style="width:${p}%"></i></div>` : ''}${x.until ? `<p class="muted">до ${fd(x.until)}</p>` : ''}
           ${x.members.map(m => `<div class="r2"><span>${m.id === HOST ? 'Вы' : esc(m.name)}</span><span>${m.sum ? rub(m.sum) : '–'}</span></div>`).join('')}</div>
         <div class="card"><h3>Идеи подарка</h3>${x.ideas.map(i => `<div class="r2"><span>${esc(i.t)}</span><span>${votes(i.id)} гол.</span></div>`).join('') || '<p class="muted">Пока нет идей.</p>'}
-          <a class="btn ghost" href="${esc(mine)}" target="_blank">Внести сумму и голосовать</a></div>`;
+          <a class="btn ghost" href="${esc(mine)}" target="_blank">Внести сумму и голосовать</a>${FLOW}</div>`;
     }
     const sc = SC[KIND === 'gs' ? (x.theme || 'santa') : 'chip'];
     $('app').innerHTML = `<div class="roomhero"><img src="img/scenes/${sc}_hero.webp" alt=""></div><div class="card"><h2 style="margin:0">${esc(x.title)}</h2><p class="muted" style="margin:4px 0 0">${KIND === 'gs' ? `${(TH[x.theme] || TH.santa)[0]} · ${x.budget ? 'до ' + rub(x.budget) : 'без бюджета'}${x.date ? ' · обмен ' + fd(x.date) : ''}` : 'тайный сбор'}</p></div>

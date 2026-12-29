@@ -29,6 +29,7 @@
   .err { text-align: center; padding: 60px 20px; }
   .sent { background: #DDF5E8; color: #1F6B45; border-radius: 16px; padding: 12px 14px; font-weight: 800; text-align: center; margin: 0 0 10px; }
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; border-radius: 99px; padding: 10px 18px; font-weight: 800; font-size: 14px; opacity: 0; transition: opacity .25s; pointer-events: none; } .toast.show { opacity: 1; }
+  .flow { margin-top: 12px; } .flow a { display: inline-block; padding: 11px 16px; border-radius: 999px; background: #ECE8DE; color: #1F2A24; font-weight: 800; font-size: 14px; text-decoration: none; } .flow small { display: block; margin-top: 5px; font-size: 12px; font-weight: 700; color: #6B776E; overflow-wrap: anywhere; }
 </style></head><body>
 <main id="app"></main><div class="toast" id="toast"></div>
 <script>
@@ -69,7 +70,7 @@ function render() {
       ${E.w.map(w => { const mine = A.w[w.i]; const sum = (w.s || 0) + (mine && mine !== 'full' ? +mine : 0);
         return `<div class="row"><div class="g"><b>${esc(w.t)}${w.pr ? ` · ${w.pr} ₽` : ''}</b>${w.pr && !w.f ? `<div class="bar"><i style="width:${Math.min(100, Math.round(sum / w.pr * 100))}%"></i></div><span>собрано ${sum} из ${w.pr} ₽</span>` : ''}</div>
         ${w.f && !mine ? '<span class="taken">уже дарят</span>' : mine === 'full' ? '<button class="sbtn on" data-wx="' + w.i + '">Вы дарите ✓</button>'
-          : mine ? `<button class="sbtn on" data-wx="${w.i}">Вы: ${mine} ₽ ✓</button>` : `<button class="sbtn" data-wf="${w.i}">Я подарю</button>${w.pr ? `<button class="sbtn" data-wp="${w.i}">Скинуться</button>` : ''}`}</div>`; }).join('')}</section>` : ''}
+          : mine ? `<button class="sbtn on" data-wx="${w.i}">Вы: ${mine} ₽ ✓</button>` : `<button class="sbtn" data-wf="${w.i}">Я подарю</button>${w.pr ? `<button class="sbtn" data-wp="${w.i}">Скинуться</button>` : ''}`}</div>`; }).join('')}${FLOW}</section>` : ''}
     ${(E.b || []).length ? `<section class="card"><h3>Что принести</h3>${E.b.map(b => `<div class="row"><div class="g"><b>${esc(b.t)}</b></div>${b.by && !A.b.includes(b.i) ? '<span class="taken">уже несут</span>' : `<button class="sbtn ${A.b.includes(b.i) ? 'on' : ''}" data-b="${b.i}">${A.b.includes(b.i) ? 'Несу ✓' : 'Принесу'}</button>`}</div>`).join('')}</section>` : ''}
     ${A.sent && LIVE ? '<p class="sent">✓ Ответ отправлен. Хозяева уже видят его. Изменить можно в любой момент.</p>' : ''}
     <button class="send" id="send" ${A.n && A.r ? '' : 'disabled'}>${A.sent && LIVE ? 'Обновить ответ' : 'Отправить ответ'}${E.h && !LIVE ? ': ' + esc(E.h) : ''}</button>
@@ -77,6 +78,7 @@ function render() {
     <p class="foot">Праздник собран во <b>«Взаимно»</b> – приложении маленьких тёплых дел для своих людей.</p>`;
 }
 
+const FLOW = '<div class="flow"><a href="https://bit-do.ru/2701-1001328-K9vvU1gypsVJ?erid=2SDnjbyhNvQ" target="_blank" rel="noopener sponsored">💐 Цветы и подарки во Flowwow</a><small>Реклама · flowwow.com · erid: 2SDnjbyhNvQ</small></div>';   // партнёрская ссылка, та же, что в js/data.js
 function message() {
   const RT = { yes: 'приду ✅', maybe: 'пока не знаю 🤔', no: 'не смогу 😔' };
   const gifts = (E.w || []).filter(w => A.w[w.i]).map(w => A.w[w.i] === 'full' ? `подарю «${w.t}»` : `скинусь на «${w.t}»: ${A.w[w.i]} ₽`);

@@ -14,6 +14,7 @@
   input { width: 100%; font: inherit; padding: 12px 14px; border: 0; border-radius: 16px; background: var(--soft); margin: 8px 0; }
   .btn { display: block; width: 100%; border: 0; border-radius: 16px; padding: 14px; background: var(--grad); color: #fff; font: inherit; font-weight: 900; font-size: 16px; cursor: pointer; }
   .ok { background: #DDF5E8; color: #1F6B45; border-radius: 16px; padding: 12px; font-weight: 800; text-align: center; } .muted { color: var(--muted); } .foot { text-align: center; margin-top: 24px; font-size: 13px; font-weight: 700; color: var(--muted); } .foot a { color: var(--ink); }
+  .flow { margin-top: 12px; } .flow a { display: inline-block; padding: 11px 16px; border-radius: 999px; background: #ECE8DE; color: #1F2A24; font-weight: 800; font-size: 14px; text-decoration: none; } .flow small { display: block; margin-top: 5px; font-size: 12px; font-weight: 700; color: #6B776E; overflow-wrap: anywhere; }
 </style></head><body><main id="app"></main>
 <script>
 // Страница поста «Взаимно» для своих без приложения: момент, фото и «Хочу такое» с тайным «Подарю».
@@ -24,13 +25,14 @@ const enc = d => btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/
 const addLink = t => 'intent://add?d=' + enc(t) + '#Intent;scheme=vzaimno;package=ru.vzaimno.app;end';
 const LIVE = E && E.api && E.tok, API = LIVE ? E.api.replace(/\/+$/, '') + '/api/post/' + E.tok : null;
 const KEY = 'vz_post_' + (E && (E.tok || E.t)); let A = JSON.parse(localStorage.getItem(KEY) || '{}'), photo = null;
+const FLOW = '<div class="flow"><a href="https://bit-do.ru/2701-1001328-K9vvU1gypsVJ?erid=2SDnjbyhNvQ" target="_blank" rel="noopener sponsored">💐 Цветы и подарки во Flowwow</a><small>Реклама · flowwow.com · erid: 2SDnjbyhNvQ</small></div>';   // партнёрская ссылка, та же, что в js/data.js
 function render() {
   if (!E) { $('app').innerHTML = '<div class="card"><b>Ссылка неполная</b><p class="muted">Попросите прислать её ещё раз.</p></div>'; return; }
   const w = E.w;
   $('app').innerHTML = `<div class="brand">Взаимно</div><div class="card"><div class="who"><span style="font-size:34px">💞</span><div><b>${esc(E.by || '')}</b><small>делится моментом</small></div></div>
     ${E.t ? `<div class="txt">${esc(E.t)}</div>` : ''}${E.tpl ? `<div class="want"><span style="font-size:30px">${E.tpl.type === 'ch' ? '🏆' : '🗺️'}</span><div style="flex:1"><small>${E.tpl.type === 'ch' ? 'Челлендж' : 'Квест'}</small><b>${esc(E.tpl.name)}</b>${E.tpl.desc ? `<span class="muted" style="font-size:13px">${esc(E.tpl.desc)}</span>` : ''}</div></div><a class="btn" style="text-align:center;text-decoration:none;margin-top:10px" href="${addLink(E.tpl)}">Добавить себе во «Взаимно»</a><p class="muted" style="font-size:12.5px;text-align:center">Откроется приложение «Взаимно». Если его нет – установите из RuStore.</p>` : ''}${photo ? `<img class="ph" src="${photo}">` : ''}
     ${w ? `<div class="want"><span style="font-size:30px">🎁</span><div style="flex:1"><small>Хочу такое</small><b>${esc(w.t)}</b>${w.l ? `<a href="${esc(w.l)}" target="_blank" rel="noopener">посмотреть</a>` : ''}</div></div>
-      ${A.claimed ? '<p class="ok">Вы дарите это. Это секрет: автор не узнает 🤫</p>' : w.taken ? '<p class="ok">Это уже кто-то дарит 🎁</p>' : LIVE ? `<input id="n" placeholder="Как вас зовут" value="${esc(A.n || '')}"><button class="btn" id="go">Подарю</button><p class="muted" style="font-size:13px;text-align:center">Автор не узнает, кто дарит. Другие увидят, что подарок занят.</p>` : ''}` : ''}</div>
+      ${A.claimed ? '<p class="ok">Вы дарите это. Это секрет: автор не узнает 🤫</p>' : w.taken ? '<p class="ok">Это уже кто-то дарит 🎁</p>' : LIVE ? `<input id="n" placeholder="Как вас зовут" value="${esc(A.n || '')}"><button class="btn" id="go">Подарю</button><p class="muted" style="font-size:13px;text-align:center">Автор не узнает, кто дарит. Другие увидят, что подарок занят.</p>` : ''}${FLOW}` : ''}</div>
     <p class="foot">Сделано во «Взаимно» – приложении, где копится тепло.</p>`;
   const go = $('go'); if (go) go.onclick = claim;
 }

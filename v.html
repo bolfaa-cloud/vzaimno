@@ -51,6 +51,7 @@
   .ans3 { display: flex; justify-content: center; align-items: flex-end; gap: 20px; margin: 18px 0 4px; } .ans3 button { border: 0; background: none; font: inherit; font-weight: 800; font-size: 14px; color: var(--muted); } .ans3 span { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: #fff; font-size: 25px; margin: 0 auto 6px; box-shadow: 0 8px 20px rgba(30,60,45,.14); } .ans3 .yes span { width: 78px; height: 78px; font-size: 33px; background: #2F7D5B; }
   .lnk { display: block; margin: 8px auto; border: 0; background: none; font: inherit; font-size: 14px; color: var(--muted); text-decoration: underline; padding: 8px; } .won { text-align: center; } .won h1 { font-size: 30px; margin: 4px 0 12px; } .won .duo { display: flex; justify-content: center; align-items: flex-end; } .won .duo img { height: 128px; } .won .duo img + img { margin-left: -14px; }
   .mt { background: #EEF3EA; border-radius: 16px; padding: 12px 14px; font-weight: 800; text-align: left; margin: 8px 0; } .code { font-size: 42px; font-weight: 900; letter-spacing: 3px; margin: 8px 0; }
+  .flow { margin-top: 12px; } .flow a { display: inline-block; padding: 11px 16px; border-radius: 999px; background: #ECE8DE; color: #1F2A24; font-weight: 800; font-size: 14px; text-decoration: none; } .flow small { display: block; margin-top: 5px; font-size: 12px; font-weight: 700; color: #6B776E; overflow-wrap: anywhere; }
 </style></head><body><main id="app"></main>
 <script>
 // Страница «свои люди» без приложения: колода «вместе», тёплая записка, вишлист с тайным «Подарю».
@@ -71,6 +72,7 @@ const PETS = new Set(['cat', 'dog', 'bunny', 'capybara', 'axolotl', 'gecko', 'sl
 const pet = m => `<span class="pet">${PETS.has(m && m.animal) ? `<img src="img/pets/${m.animal}_happy.webp" alt="">` : '<span>💛</span>'}</span>`;
 const NOTE_ADULT = ['Спасибо, что ты есть', 'Помню, как мы…', 'С тобой спокойно', 'Горжусь тобой', 'Ты лучше всех умеешь…'];
 const NOTE_KID = ['Горжусь тобой!', 'Ты молодец!', 'Скучаю, скоро увидимся', 'Обнимаю крепко', 'Ты самый лучший человечек'];
+const FLOW = '<div class="flow"><a href="https://bit-do.ru/2701-1001328-K9vvU1gypsVJ?erid=2SDnjbyhNvQ" target="_blank" rel="noopener sponsored">💐 Цветы и подарки во Flowwow</a><small>Реклама · flowwow.com · erid: 2SDnjbyhNvQ</small></div>';   // партнёрская ссылка, та же, что в js/data.js
 let P = null, i = 0, err = '';
 const shell = h => `<div class="brand">Взаимно</div>${h}<p class="foot">Сделано во «Взаимно» – приложении, где копится тепло.</p>`;
 const notePart = (kid, withName) => `<div class="pres">${(kid ? NOTE_KID : NOTE_ADULT).map(t => `<button data-p="${esc(t)}">${esc(t)}</button>`).join('')}</div>
@@ -115,7 +117,7 @@ function render() {
     else {
       h += rl.length ? `<div class="hero"><small>${rl.length > 1 ? 'Ваши получатели' : 'Ваш получатель'}</small><h2>${rl.map(r => esc(r.name)).join(' и ')}</h2><small>${P.budget ? 'до ' + rub(P.budget) : ''}</small><span class="gift">${T[2]}</span></div>
         <div class="card">${rl.map(r => `<b>Вишлист: ${esc(r.name)}</b>${(r.wl || []).map(w => `<div class="wi">${esc(w.t)}</div>`).join('') || '<p class="muted small">Идей пока нет.</p>'}`).join('<br>')}
-        <button class="btn ${me.ready ? 'ghost' : ''}" data-g="ready">${me.ready ? 'Подарок готов ✓' : 'Отметить: подарок готов'}</button></div>`
+        <button class="btn ${me.ready ? 'ghost' : ''}" data-g="ready">${me.ready ? 'Подарок готов ✓' : 'Отметить: подарок готов'}</button>${me.ready ? '' : FLOW}</div>`
         : P.drawn && me.role === 'r' ? `<div class="hero"><small>${T[0]}</small><h2>Вас поздравят!</h2><small>Кто – узнаете ${T[1]}</small><span class="gift">${T[2]}</span></div>`
         : `<div class="card"><p class="muted">Жеребьёвка ещё не прошла. Организатор проведёт её, когда соберутся все. Загляните сюда позже по этой же ссылке.</p></div>`;
       if (!(P.split && me.role === 'g')) h += `<div class="card"><b>Мой вишлист${P.split ? '' : ' для дарителя'}</b>${(me.wl || []).map(w => `<div class="wi">${esc(w.t)}<button data-wd="${w.id}" aria-label="Убрать">×</button></div>`).join('') || '<p class="muted small">Добавьте 2–3 идеи, чтобы тому, кто дарит, было проще.</p>'}
@@ -131,7 +133,7 @@ function render() {
     if (!me) h += `<div class="card"><b>Скинуться</b><input id="n" maxlength="40" placeholder="Ваше имя" value="${esc(A.n || '')}">${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="btn" data-g="join">Участвовать</button></div>`;
     else h += `<div class="card"><b>Сколько вношу</b><div class="row"><input id="sum" type="number" inputmode="numeric" placeholder="₽" value="${me.sum || ''}"><button class="btn" data-g="sum">Сохранить</button></div><p class="muted small">Деньги переводятся организатору как обычно. Здесь только учёт.</p></div>
       <div class="card"><b>Что дарим · голосуем</b>${(P.ideas || []).map(i => `<button class="vote ${me.vote === i.id ? 'on' : ''}" data-iv="${i.id}"><div class="grow"><b>${esc(i.t)}</b><small>голосов: ${i.votes}</small></div>${best && best.id === i.id && i.votes ? '<span class="chip">лидер</span>' : ''}</button>`).join('') || '<p class="muted small">Идей пока нет. Предложите первую.</p>'}
-      <div class="row"><input id="idea" maxlength="80" placeholder="Ваша идея подарка"><button class="btn" data-g="idea">Добавить</button></div>${err ? `<p class="err">${esc(err)}</p>` : ''}</div>`;
+      <div class="row"><input id="idea" maxlength="80" placeholder="Ваша идея подарка"><button class="btn" data-g="idea">Добавить</button></div>${err ? `<p class="err">${esc(err)}</p>` : ''}${FLOW}</div>`;
   } else if (P.type === 'nt') {
     h = `<div class="card"><div class="who">${pet(P.to)}<div><b>Тёплая записка · ${esc(P.to.name)}</b><small>${P.to.kid ? 'Она приплывёт бутылкой к острову 💌' : 'Она ляжет в шкатулку записок 💌'}</small></div></div></div>`;
     h += A.sent ? `<div class="card"><p class="ok">Записка отправлена! Спасибо за тепло 💛</p><button class="btn ghost" id="more">Написать ещё одну</button></div>`
@@ -139,7 +141,7 @@ function render() {
   } else {
     h = `<div class="card"><div class="who">${pet(P.to)}<div><b>${P.type === 'kw' ? 'Что хочет' : 'Вишлист ·'} ${esc(P.to.name)}</b><small>${esc(P.to.name)} не узнает, кто дарит, до праздника 🤫</small></div></div></div>
       <div class="card"><input id="n" maxlength="40" placeholder="Ваше имя – его увидят только в праздник" value="${esc(A.n || '')}">${err ? `<p class="err">${esc(err)}</p>` : ''}
-      ${(P.items || []).map(w => `<div class="item"><div class="grow"><b>${esc(w.t)}</b>${w.link ? `<a class="small" href="${esc(w.link)}" target="_blank" rel="noopener">посмотреть</a>` : ''}</div>${(A.mine || []).includes(w.id) ? '<span class="ok small">Вы дарите 🤫</span>' : w.taken ? '<span class="muted small">уже кто-то дарит</span>' : `<button data-w="${esc(w.id)}">Подарю тайно</button>`}</div>`).join('') || '<p class="muted">Список пока пуст.</p>'}</div>`;
+      ${(P.items || []).map(w => `<div class="item"><div class="grow"><b>${esc(w.t)}</b>${w.link ? `<a class="small" href="${esc(w.link)}" target="_blank" rel="noopener">посмотреть</a>` : ''}</div>${(A.mine || []).includes(w.id) ? '<span class="ok small">Вы дарите 🤫</span>' : w.taken ? '<span class="muted small">уже кто-то дарит</span>' : `<button data-w="${esc(w.id)}">Подарю тайно</button>`}</div>`).join('') || '<p class="muted">Список пока пуст.</p>'}${FLOW}</div>`;
   }
   themeUp(); $('app').innerHTML = shell(h);
   document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => vote(b.dataset.v));
