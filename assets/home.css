@@ -40,9 +40,10 @@ body.home { overflow-x: hidden; }
 
 /* дом растёт */
 .grow { background: linear-gradient(180deg, #E3EBE2, #F3EFE7); border-radius: 40px; padding: 44px; margin: 0 0 70px; position: relative; overflow: hidden; }
-.grow .stage { position: relative; height: 470px; } .grow .stage img { position: absolute; left: 50%; top: -22%; height: 150%; transform: translateX(-50%) scale(.96); opacity: 0; transition: opacity .8s, transform .8s; }
+/* у картинки дома пустые поля: 13% сверху и 8% снизу; место подогнано под сам дом, чтобы он не заходил на кнопки */
+.grow .stage { position: relative; width: min(100%, 620px); aspect-ratio: 1 / .82; margin: 8px auto 0; } .grow .stage img { position: absolute; left: 50%; top: -15.2%; width: 100%; height: auto; transform: translateX(-50%) scale(.96); opacity: 0; transition: opacity .8s, transform .8s; }
 .grow .stage img.on { opacity: 1; transform: translateX(-50%); }
-.gsteps { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+.gsteps { position: relative; z-index: 1; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
 .gsteps button { border: 0; background: #FFFDF9; border-radius: 99px; padding: 8px 14px; font: inherit; font-weight: 800; font-size: 14px; color: var(--muted); cursor: pointer; }
 .gsteps button.on { background: var(--accent); color: #fff; }
 
@@ -86,7 +87,7 @@ body.home { overflow-x: hidden; }
 
 @media (max-width: 860px) {
   .h2hero, .circle2, .ngrid, .tools { grid-template-columns: 1fr; } .steps3 { grid-template-columns: 1fr; }
-  .grow, .night { padding: 26px; border-radius: 30px; } .grow .stage { height: 300px; } .hpet { width: 90px; } .hpet.l { left: -10px; } .hpet.r { right: -10px; }
+  .grow, .night { padding: 26px; border-radius: 30px; } .hpet { width: 90px; } .hpet.l { left: -10px; } .hpet.r { right: -10px; }
   .orb { width: 330px; height: 330px; } .orb .av { width: 64px; height: 64px; margin: -32px; } .note.n1 { left: 0; } .note.n2 { right: 0; }
   .zoo .row8 img { width: 78px; }
 }
