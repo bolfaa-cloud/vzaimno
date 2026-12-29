@@ -63,7 +63,7 @@ body.home { overflow-x: hidden; }
 .pol .im { height: 90px; border-radius: 4px; display: flex; align-items: center; justify-content: center; background: #ECE8DE; margin-bottom: 6px; } .pol .im img { width: 70px; }
 .pol.sec .im { background: repeating-linear-gradient(45deg, #D99A72 0 10px, #EBC4A8 10px 20px); } .pol small { display: block; color: #9A4E2A; }
 
-/* ночной блок — остров */
+/* ночной блок – остров */
 .night { background: radial-gradient(90% 60% at 100% 0%, #24412F, transparent 60%), radial-gradient(70% 60% at 0% 100%, #2B3F5F, transparent 60%), #111714; color: #EEF2EC; border-radius: 40px; padding: 50px; margin-bottom: 70px; position: relative; overflow: hidden; }
 .night .muted { color: #A6B3A8; } .night .tag { background: rgba(255,255,255,.1); color: #9BD3A8; }
 .night .isl { position: relative; margin-top: 10px; } .night .isl > img { width: 100%; border-radius: 28px; display: block; }

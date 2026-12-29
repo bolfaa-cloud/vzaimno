@@ -1,4 +1,4 @@
-/* Сайт «Взаимно» — та же палитра, что тема «Лес» в приложении */
+/* Сайт «Взаимно» – та же палитра, что тема «Лес» в приложении */
 @import url('fonts/nunito.css');
 :root { --bg: #F3EFE7; --card: #FFFDF9; --ink: #1F2A24; --muted: #66726A; --line: #E6E0D4; --soft: #ECE8DE; --accent: #2F6B4F; --accent2: #C9683E;
   --grad: linear-gradient(90deg, #2F7D5B, #3C8A7E); --warm: #F2E3D2; --warmink: #9A4E2A; }

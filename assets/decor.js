@@ -1,4 +1,4 @@
-// Праздничные украшения страниц: падающий снег, сердечки, звёзды, лепестки, монетки — по классу body.th-*
+// Праздничные украшения страниц: падающий снег, сердечки, звёзды, лепестки, монетки – по классу body.th-*
 (function () {
   const th = (document.body.className.match(/th-(\w+)/) || [])[1]; if (!th) return;
   const P = { santa: ['❄', '❄', '❅'], cupid: ['img/e_heart.webp'], tyl: ['img/e_star.webp', '★'], knight: ['img/isl/flower.webp', '🌷'], chip: ['img/e_star.webp'] }[th];

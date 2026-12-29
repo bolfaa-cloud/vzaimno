@@ -64,10 +64,10 @@
   }
 
   const canDraw = x => TH[x.theme] && TH[x.theme][2] ? x.members.some(m => m.role === 'r') && x.members.some(m => m.role !== 'r') : x.members.length >= 3;
-  // «комната игры»: когда игра открыта, рекламные блоки страницы прячутся, панель игры — наверху
+  // «комната игры»: когда игра открыта, рекламные блоки страницы прячутся, панель игры – наверху
   const SC = { santa: 'santa', cupid: 'cupid', tyl: 'tyl', knight: 'knight', chip: 'chip' };
   const room = on => { document.body.classList.toggle('room', on); if (on) scrollTo(0, 0); };
-  // ---------- смена праздника: вся страница сразу — картинки, цвета, тексты, вопросы, адрес и заголовок; введённое в форму остаётся ----------
+  // ---------- смена праздника: вся страница сразу – картинки, цвета, тексты, вопросы, адрес и заголовок; введённое в форму остаётся ----------
   const PAGE = { santa: 'santa.html', cupid: 'kupidon.html', tyl: 'shtab.html', knight: 'rycar.html' }, DRAFT = 'vz_org_draft', cache = {};
   const readForm = () => { const v = {}; ['fTitle', 'fSum', 'fDate', 'fName', 'fMail'].forEach(k => { const e = $(k); if (e) v[k] = e.value; }); v.auto = v.fTitle === TH[theme][0] + ' на работе'; return v; };
   const fillForm = v => { if (v) ['fTitle', 'fSum', 'fDate', 'fName', 'fMail'].forEach(k => { const e = $(k); if (e && v[k] !== undefined && !(k === 'fTitle' && v.auto)) e.value = v[k]; }); };
@@ -87,7 +87,7 @@
       const hold = () => { const dy = at() - was; if (Math.abs(dy) > 1) scrollBy({ top: dy, behavior: 'instant' }); };   // форма остаётся под пальцем, даже если картинка выше дорисовалась позже
       hold(); document.querySelectorAll('.scene, #about img').forEach(i => i.complete || i.addEventListener('load', hold, { once: true })); requestAnimationFrame(hold); setTimeout(hold, 120);
       requestAnimationFrame(() => document.body.classList.remove('swap'));
-    } catch (e) { sessionStorage.setItem(DRAFT, JSON.stringify(form)); location.href = PAGE[th] + '#create'; }   // не вышло без перезагрузки — обычный переход
+    } catch (e) { sessionStorage.setItem(DRAFT, JSON.stringify(form)); location.href = PAGE[th] + '#create'; }   // не вышло без перезагрузки – обычный переход
   }
   if (KIND === 'gs') addEventListener('popstate', () => { if (location.hash) return; const f = location.pathname.split('/').pop(), th = Object.keys(PAGE).find(k => PAGE[k] === f); if (th && !cur) switchTo(th, false); });
   function renderForm(v = $('f') && readForm()) {
@@ -100,7 +100,7 @@
         <div class="row"><label>${KIND === 'gs' ? 'Бюджет, ₽' : 'Цель, ₽'}<input id="fSum" type="number" inputmode="numeric" placeholder="${KIND === 'gs' ? '1500' : '6000'}"></label>
           <label>${KIND === 'gs' ? 'Дата обмена' : 'Собираем до'}<input id="fDate" type="date"></label></div>
         <label>Ваше имя<input id="fName" maxlength="40" placeholder="Как вас зовут"></label>
-        <label>Почта для уведомлений <span class="muted" style="font-weight:700">— необязательно</span><input id="fMail" type="email" maxlength="120" placeholder="Напишем, когда участники соберутся"></label>
+        <label>Почта для уведомлений <span class="muted" style="font-weight:700">– необязательно</span><input id="fMail" type="email" maxlength="120" placeholder="Напишем, когда участники соберутся"></label>
         ${err ? `<p class="err">${esc(err)}</p>` : ''}<p><button class="btn" type="submit">${KIND === 'gs' ? 'Создать и получить ссылку' : 'Создать сбор'}</button></p>
         <p class="muted" style="font-size:14px">Без регистрации. Игра сохранится в этом браузере.</p></form>`;
     $('f').onsubmit = create; fillForm(v); const dr = sessionStorage.getItem(DRAFT); if (dr) { sessionStorage.removeItem(DRAFT); fillForm(JSON.parse(dr)); }
@@ -123,16 +123,16 @@
     if (KIND === 'gs') {
       const T = TH[x.theme] || TH.santa, ch = l => `<div class="chips">${l.map(m => `<span>${x.draw && m.ready ? '✓ ' : ''}${esc(m.name)}</span>`).join('')}</div>`;
       body = `<div class="card"><h3>Участники · ${x.members.length}</h3>${T[2] ? `<p class="muted">Поздравляют</p>${ch(x.members.filter(m => m.role !== 'r'))}<p class="muted">Поздравляем ${T[1]}</p>${ch(x.members.filter(m => m.role === 'r'))}` : ch(x.members)}
-        ${x.draw ? '<p class="ok">Жеребьёвка прошла. Каждый видит своего получателя по ссылке.</p><p class="muted">Кто кому дарит, не видно никому, и организатору тоже. ✓ — подарок готов.</p>'
+        ${x.draw ? '<p class="ok">Жеребьёвка прошла. Каждый видит своего получателя по ссылке.</p><p class="muted">Кто кому дарит, не видно никому, и организатору тоже. ✓ – подарок готов.</p>'
           : `<p class="muted">${canDraw(x) ? '' : T[2] ? 'Нужны и поздравляющие, и те, кого поздравляем. ' : 'Нужно хотя бы трое. '}Когда все соберутся, проведите жеребьёвку.</p><button class="btn" id="draw" ${canDraw(x) ? '' : 'disabled'}>Провести жеребьёвку</button>`}
         ${err ? `<p class="err">${esc(err)}</p>` : ''}</div>
         ${(() => { const me = x.members.find(m => m.id === HOST) || {}, rcv = T[2] && me.role === 'r';
-          return `<div class="card"><h3>${rcv ? 'Вас поздравят ' + T[1] : 'Вы тоже участвуете'}</h3><p class="muted">${rcv ? 'Добавьте пару идей, чтобы тому, кто дарит, было проще.' : x.draw ? 'Ваш получатель и его вишлист — по ссылке ниже.' : T[2] ? 'Вы поздравляете. Получателя увидите после жеребьёвки.' : 'Добавьте пару идей для того, кто будет дарить.'}</p><a class="btn ghost" href="${esc(mine)}" target="_blank">${rcv || !x.draw ? 'Мой вишлист' : 'Мой получатель'}</a></div>`; })()}`;
+          return `<div class="card"><h3>${rcv ? 'Вас поздравят ' + T[1] : 'Вы тоже участвуете'}</h3><p class="muted">${rcv ? 'Добавьте пару идей, чтобы тому, кто дарит, было проще.' : x.draw ? 'Ваш получатель и его вишлист – по ссылке ниже.' : T[2] ? 'Вы поздравляете. Получателя увидите после жеребьёвки.' : 'Добавьте пару идей для того, кто будет дарить.'}</p><a class="btn ghost" href="${esc(mine)}" target="_blank">${rcv || !x.draw ? 'Мой вишлист' : 'Мой получатель'}</a></div>`; })()}`;
     } else {
       const tot = x.members.reduce((a, m) => a + (+m.sum || 0), 0), p = x.goal ? Math.min(100, Math.round(tot / x.goal * 100)) : 0, votes = i => x.members.filter(m => m.vote === i).length;
       body = `<div class="lock">🔒 Тот, кому дарим, этот сбор не видит. Ссылку получат только те, кто скидывается.</div>
         <div class="card"><h3>Собрано ${rub(tot)}${x.goal ? ' из ' + rub(x.goal) : ''}</h3>${x.goal ? `<div class="bar"><i style="width:${p}%"></i></div>` : ''}${x.until ? `<p class="muted">до ${fd(x.until)}</p>` : ''}
-          ${x.members.map(m => `<div class="r2"><span>${m.id === HOST ? 'Вы' : esc(m.name)}</span><span>${m.sum ? rub(m.sum) : '—'}</span></div>`).join('')}</div>
+          ${x.members.map(m => `<div class="r2"><span>${m.id === HOST ? 'Вы' : esc(m.name)}</span><span>${m.sum ? rub(m.sum) : '–'}</span></div>`).join('')}</div>
         <div class="card"><h3>Идеи подарка</h3>${x.ideas.map(i => `<div class="r2"><span>${esc(i.t)}</span><span>${votes(i.id)} гол.</span></div>`).join('') || '<p class="muted">Пока нет идей.</p>'}
           <a class="btn ghost" href="${esc(mine)}" target="_blank">Внести сумму и голосовать</a></div>`;
     }

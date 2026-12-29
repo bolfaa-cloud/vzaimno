@@ -72,9 +72,9 @@ const pet = m => `<span class="pet">${PETS.has(m && m.animal) ? `<img src="img/p
 const NOTE_ADULT = ['Спасибо, что ты есть', 'Помню, как мы…', 'С тобой спокойно', 'Горжусь тобой', 'Ты лучше всех умеешь…'];
 const NOTE_KID = ['Горжусь тобой!', 'Ты молодец!', 'Скучаю, скоро увидимся', 'Обнимаю крепко', 'Ты самый лучший человечек'];
 let P = null, i = 0, err = '';
-const shell = h => `<div class="brand">Взаимно</div>${h}<p class="foot">Сделано во «Взаимно» — приложении, где копится тепло.</p>`;
+const shell = h => `<div class="brand">Взаимно</div>${h}<p class="foot">Сделано во «Взаимно» – приложении, где копится тепло.</p>`;
 const notePart = (kid, withName) => `<div class="pres">${(kid ? NOTE_KID : NOTE_ADULT).map(t => `<button data-p="${esc(t)}">${esc(t)}</button>`).join('')}</div>
-  <textarea id="t" maxlength="200" placeholder="Своими словами — только тёплое">${esc(A.t || '')}</textarea>
+  <textarea id="t" maxlength="200" placeholder="Своими словами – только тёплое">${esc(A.t || '')}</textarea>
   ${withName ? `<input id="n" maxlength="40" placeholder="Ваше имя${kid ? '' : ' (можно не писать)'}" value="${esc(A.n || '')}">` : ''}
   ${withName && !kid ? `<label class="tg"><input type="checkbox" id="anon" style="width:auto;margin:0" ${A.anon ? 'checked' : ''}> Отправить без имени</label>` : ''}`;
 function render() {
@@ -116,18 +116,18 @@ function render() {
       h += rl.length ? `<div class="hero"><small>${rl.length > 1 ? 'Ваши получатели' : 'Ваш получатель'}</small><h2>${rl.map(r => esc(r.name)).join(' и ')}</h2><small>${P.budget ? 'до ' + rub(P.budget) : ''}</small><span class="gift">${T[2]}</span></div>
         <div class="card">${rl.map(r => `<b>Вишлист: ${esc(r.name)}</b>${(r.wl || []).map(w => `<div class="wi">${esc(w.t)}</div>`).join('') || '<p class="muted small">Идей пока нет.</p>'}`).join('<br>')}
         <button class="btn ${me.ready ? 'ghost' : ''}" data-g="ready">${me.ready ? 'Подарок готов ✓' : 'Отметить: подарок готов'}</button></div>`
-        : P.drawn && me.role === 'r' ? `<div class="hero"><small>${T[0]}</small><h2>Вас поздравят!</h2><small>Кто — узнаете ${T[1]}</small><span class="gift">${T[2]}</span></div>`
+        : P.drawn && me.role === 'r' ? `<div class="hero"><small>${T[0]}</small><h2>Вас поздравят!</h2><small>Кто – узнаете ${T[1]}</small><span class="gift">${T[2]}</span></div>`
         : `<div class="card"><p class="muted">Жеребьёвка ещё не прошла. Организатор проведёт её, когда соберутся все. Загляните сюда позже по этой же ссылке.</p></div>`;
       if (!(P.split && me.role === 'g')) h += `<div class="card"><b>Мой вишлист${P.split ? '' : ' для дарителя'}</b>${(me.wl || []).map(w => `<div class="wi">${esc(w.t)}<button data-wd="${w.id}" aria-label="Убрать">×</button></div>`).join('') || '<p class="muted small">Добавьте 2–3 идеи, чтобы тому, кто дарит, было проще.</p>'}
         <div class="row"><input id="wl" maxlength="80" placeholder="Например, тёплые носки"><button class="btn" data-g="wl">Добавить</button></div>${err ? `<p class="err">${esc(err)}</p>` : ''}</div>`;
     }
     const ch = l => l.map(m => `<span class="chip">${m.ready ? '✓ ' : ''}${esc(m.name)}</span>`).join('');
-    h += `<div class="card"><b>Участники · ${P.members.length}</b><div style="margin-top:8px">${P.split ? `<p class="muted small">Поздравляют</p>${ch(P.members.filter(m => m.role !== 'r'))}<p class="muted small">Поздравляем ${T[1]}</p>${ch(P.members.filter(m => m.role === 'r'))}` : ch(P.members)}</div>${P.drawn ? '<p class="muted small">✓ — подарок готов</p>' : ''}</div>`;
+    h += `<div class="card"><b>Участники · ${P.members.length}</b><div style="margin-top:8px">${P.split ? `<p class="muted small">Поздравляют</p>${ch(P.members.filter(m => m.role !== 'r'))}<p class="muted small">Поздравляем ${T[1]}</p>${ch(P.members.filter(m => m.role === 'r'))}` : ch(P.members)}</div>${P.drawn ? '<p class="muted small">✓ – подарок готов</p>' : ''}</div>`;
   } else if (P.type === 'gc') {
     const me = P.me, p = P.goal ? Math.min(100, Math.round(P.total / P.goal * 100)) : 0, best = (P.ideas || []).slice().sort((a, b) => b.votes - a.votes)[0];
     h = vtop('chip', esc(P.title), 'тайный сбор на подарок') + `<div class="lock">🔒 Тот, кому дарим, этот сбор не видит.</div><div class="card">
       <p style="margin:8px 0 0;font-weight:900">Собрано ${rub(P.total)}${P.goal ? ' из ' + rub(P.goal) : ''}</p>${P.goal ? `<div class="bar"><i style="width:${p}%"></i></div>` : ''}${P.until ? `<p class="muted small">до ${fd(P.until)}</p>` : ''}
-      ${P.members.map(m => `<div class="r2"><span>${me && m.id === me.id ? 'Вы' : esc(m.name)}</span><span>${m.sum ? rub(m.sum) : '—'}</span></div>`).join('')}</div>`;
+      ${P.members.map(m => `<div class="r2"><span>${me && m.id === me.id ? 'Вы' : esc(m.name)}</span><span>${m.sum ? rub(m.sum) : '–'}</span></div>`).join('')}</div>`;
     if (!me) h += `<div class="card"><b>Скинуться</b><input id="n" maxlength="40" placeholder="Ваше имя" value="${esc(A.n || '')}">${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="btn" data-g="join">Участвовать</button></div>`;
     else h += `<div class="card"><b>Сколько вношу</b><div class="row"><input id="sum" type="number" inputmode="numeric" placeholder="₽" value="${me.sum || ''}"><button class="btn" data-g="sum">Сохранить</button></div><p class="muted small">Деньги переводятся организатору как обычно. Здесь только учёт.</p></div>
       <div class="card"><b>Что дарим · голосуем</b>${(P.ideas || []).map(i => `<button class="vote ${me.vote === i.id ? 'on' : ''}" data-iv="${i.id}"><div class="grow"><b>${esc(i.t)}</b><small>голосов: ${i.votes}</small></div>${best && best.id === i.id && i.votes ? '<span class="chip">лидер</span>' : ''}</button>`).join('') || '<p class="muted small">Идей пока нет. Предложите первую.</p>'}
@@ -138,7 +138,7 @@ function render() {
       : `<div class="card">${notePart(P.to.kid, true)}${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="btn" id="go">Отправить</button></div>`;
   } else {
     h = `<div class="card"><div class="who">${pet(P.to)}<div><b>${P.type === 'kw' ? 'Что хочет' : 'Вишлист ·'} ${esc(P.to.name)}</b><small>${esc(P.to.name)} не узнает, кто дарит, до праздника 🤫</small></div></div></div>
-      <div class="card"><input id="n" maxlength="40" placeholder="Ваше имя — его увидят только в праздник" value="${esc(A.n || '')}">${err ? `<p class="err">${esc(err)}</p>` : ''}
+      <div class="card"><input id="n" maxlength="40" placeholder="Ваше имя – его увидят только в праздник" value="${esc(A.n || '')}">${err ? `<p class="err">${esc(err)}</p>` : ''}
       ${(P.items || []).map(w => `<div class="item"><div class="grow"><b>${esc(w.t)}</b>${w.link ? `<a class="small" href="${esc(w.link)}" target="_blank" rel="noopener">посмотреть</a>` : ''}</div>${(A.mine || []).includes(w.id) ? '<span class="ok small">Вы дарите 🤫</span>' : w.taken ? '<span class="muted small">уже кто-то дарит</span>' : `<button data-w="${esc(w.id)}">Подарю тайно</button>`}</div>`).join('') || '<p class="muted">Список пока пуст.</p>'}</div>`;
   }
   themeUp(); $('app').innerHTML = shell(h);
