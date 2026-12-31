@@ -120,3 +120,7 @@ body.th-knight .ghero { background: linear-gradient(150deg, #4FA36C, #2F7D5B 55%
 body.th-chip { --accent: #9A4E2A; --grad: linear-gradient(90deg, #C9683E, #E39B3B); --soft: #F3E6DA; background: radial-gradient(60% 40% at 100% 0%, #F4D9C4, transparent 60%), #F8F2EA; }
 body.th-chip .ghero { background: linear-gradient(150deg, #C9683E, #8A4425); } body.th-chip .card { border-top: 4px solid #E39B3B; } body.th-chip .logo { background-image: linear-gradient(90deg, #C9683E, #E39B3B); }
 body[class*="th-"] .thpick button.on { background: var(--soft); }
+
+/* телефон: картинка в карточках «Подарки для компании» не закрывает текст */
+@media (max-width: 860px) { .tool { padding-right: 124px; } .tool img { width: 96px; right: 16px; bottom: 16px; } .tool .go { white-space: nowrap; } }
+@media (max-width: 350px) { .tool img { width: 62px; right: 12px; } .tool .go { font-size: 14px; padding: 8px 12px; } }
