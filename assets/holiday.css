@@ -62,7 +62,7 @@ body.hol .logo img { width: 34px; height: 34px; }
 .hsec .ill img.p { width: 340px; max-height: 380px; object-fit: contain; left: 8%; }
 @media (max-width: 860px) { .hart .scene { width: 96%; max-height: 360px; } .hsec .ill img.p { width: 260px; } }
 /* комната игры: только панель организатора */
-body.room .hhero, body.room .hsec, body.room .hhow, body.room .hfaq, body.room .promo, body.room .flowcard, body.room .hcircle, body.room .hform .bag { display: none; }
+body.room .hhero, body.room .hsec, body.room .hhow, body.room .hfaq, body.room .promo, body.room .flowcard, body.room .hgifts, body.room .hcircle, body.room .hform .bag { display: none; }
 body.room .hform { padding-top: 10px; } body.room .hnav .out { display: none; }
 .roomhero { text-align: center; margin: 0 auto -20px; position: relative; } .roomhero img { width: 300px; max-width: 80%; filter: drop-shadow(0 18px 24px rgba(0,0,0,.15)); }
 .roomhero::before { content: ''; position: absolute; left: 50%; top: 50%; width: 320px; height: 320px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--blob); z-index: -1; }

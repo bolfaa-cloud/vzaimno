@@ -81,7 +81,7 @@
       await Promise.race([Promise.all(pics), new Promise(r => setTimeout(r, 1200))]);
       if (my !== turn) return; const app = $('app'), at = () => (top ? document.querySelector('.hhero') : app).getBoundingClientRect().top, was = at();
       document.title = d.title; ['meta[name=description]', 'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[property="og:image"]', 'link[rel=icon]'].forEach(q => { const a = document.querySelector(q), b = d.querySelector(q); if (a && b) a.replaceWith(b.cloneNode(true)); });
-      ['.hnav', '.hhero', '#about', '#how', '#create .bag', '#faq', '.hfoot'].forEach(q => { const a = document.querySelector(q), b = d.querySelector(q); if (a && b) a.replaceWith(document.importNode(b, true)); });
+      ['.hnav', '.hhero', '#about', '#how', '#create .bag', '#gifts', '#faq', '.hfoot'].forEach(q => { const a = document.querySelector(q), b = d.querySelector(q); if (a && b) a.replaceWith(document.importNode(b, true)); });
       document.body.className = d.body.className + ' swap'; document.body.dataset.theme = th; theme = th;
       const js = [...d.querySelectorAll('script')].map(x => x.textContent).find(t => t.includes("getElementById('parts')")); if (js) { const x = document.createElement('script'); x.textContent = js; document.body.appendChild(x).remove(); }
       if (push) history.pushState({ th }, '', PAGE[th]); renderForm(form);

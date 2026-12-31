@@ -71,9 +71,20 @@ body.hol .flowcard { max-width: 860px; margin: 0 auto 40px; border: 1px solid #E
 @media (max-width: 760px) { .flowcard { flex-direction: column; text-align: center; gap: 12px; padding: 24px 20px; } .flowcard .fgo { width: 100%; } }
 
 /* идеи подарков */
-.imore { display: inline-block; margin-top: 8px; font-weight: 900; } .ihead { padding: 26px 0 10px; }
+.imore { display: inline-block; margin-top: 8px; font-weight: 900; }
 .ipick { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 12px; } .ipick button { border: 0; border-radius: 99px; padding: 11px 18px; font: inherit; font-size: 16px; font-weight: 800; background: var(--card); color: var(--ink); cursor: pointer; box-shadow: 0 4px 14px rgba(40,60,40,.06); } .ipick button.on { background: var(--accent); color: #fff; }
 .igrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 0 0 50px; } .idea { display: flex; flex-direction: column; align-items: flex-start; background: var(--card); border-radius: 26px; padding: 20px; box-shadow: 0 10px 30px rgba(40,60,40,.07); } .idea[hidden] { display: none; }
 .idea img { width: 124px; height: 124px; object-fit: contain; align-self: center; margin-bottom: 12px; } .idea p { margin: 0 0 12px; color: var(--muted); font-weight: 700; font-size: 15px; } .idea .btn { margin-top: auto; } .idea small { margin-top: 7px; font-size: 12px; font-weight: 700; color: var(--muted); overflow-wrap: anywhere; }
 @media (max-width: 960px) { .igrid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 700px) { .igrid { grid-template-columns: 1fr; gap: 12px; } .idea { display: grid; grid-template-columns: 84px 1fr; column-gap: 16px; padding: 16px; } .idea img { width: 84px; height: 84px; margin: 0; grid-row: 1 / span 4; } .idea p { margin-bottom: 0; } .idea .btn { margin-top: 10px; justify-self: start; } }
+
+/* праздники на «Идеях подарков» */
+.gday #ideas { position: relative; z-index: 1; padding-top: 30px; scroll-margin-top: 10px; } .ghd { font-size: 30px; margin: 0 0 18px; } .hol .igrid { grid-template-columns: repeat(3, 1fr); margin-bottom: 44px; } .hol .idea { border: 1px solid #EEE; background: #fff; }
+.gday .hhow { padding-bottom: 20px; } .gday .hsec .hbtn { margin-top: 10px; }
+@media (max-width: 700px) { .hol .igrid { grid-template-columns: 1fr; } .hol .idea { background: rgba(255,255,255,.94); } }
+@media (min-width: 961px) { .hol .igrid.four { grid-template-columns: repeat(4, 1fr); } } @media (min-width: 701px) and (max-width: 960px) { .hol .igrid.four { grid-template-columns: 1fr 1fr; } }
+.gday .hnav .out { background: #fff; white-space: nowrap; } @media (max-width: 480px) { .gday .hnav .out { font-size: 14px; padding: 7px 11px; } .gday .hnav .logo { font-size: 20px; gap: 5px; } }
+.gday .ipick { margin: 0 0 26px; } .gday .ipick button { border: 1px solid #E8E8E8; } .gday .ipick button.on { background: var(--acc); border-color: var(--acc); } .ggroup[hidden] { display: none; }
+body.gday #ideas { transition: opacity .22s; } body.gday.swap #ideas { opacity: 0; }
+.hgifts { position: relative; z-index: 1; text-align: center; padding: 10px 0 50px; } .hgifts h2 { font-size: 34px; margin-bottom: 20px; } .hgifts .idea { text-align: left; } .hol .hgifts .igrid { margin-bottom: 26px; }
+body.hol .hgifts { transition: opacity .22s; } body.hol.swap .hgifts { opacity: 0; }
